@@ -1,0 +1,197 @@
+import { createBrowserRouter } from "react-router";
+import { RootErrorBoundary } from "./components/root-error-boundary";
+import { RootLayout } from "./layouts/root-layout";
+import {
+  loadCategories,
+  loadCategoriesAndTags,
+  loadCatsAndSources,
+  loadexpenseDetail,
+  loadIncomeDetail,
+  loadSources,
+  loadSourcesAndTags,
+  loadTags,
+} from "./loaders_actions/loaders";
+import HydrateSpinner from "./components/hydrate-spinner";
+import { Home } from "./pages/home";
+import { Expenses } from "./pages/expense/expenses";
+import { AddExpense } from "./pages/expense/add-expense";
+import { ExpensesPage } from "./pages/expense/expenses-page";
+import { IncomesPage } from "./pages/incomes/incomes-page";
+import { AddIncome } from "./pages/incomes/add-income";
+import { Incomes } from "./pages/incomes/incomes";
+import { EditExpense } from "./pages/expense/edit-expense";
+import { EditIncome } from "./pages/incomes/edit-income";
+import { ReportRoot } from "./pages/reports/report-root";
+import { Reports } from "./pages/reports/reports";
+import { Settings } from "./pages/settings/settings";
+import { SettingsRoot } from "./pages/settings/settings-root";
+import { YearlyReport } from "./pages/reports/yearly-report";
+import { Categories } from "./pages/settings/categories";
+import { TagList } from "./pages/settings/tag-list";
+import { Sources } from "./pages/settings/sources";
+import ImportRxDB from "./pages/settings/rxdb-import";
+import { Import } from "./pages/settings/Import";
+import { Export } from "./pages/settings/Export";
+import { CategoryBreakdown } from "./pages/reports/category-breakdown";
+import { SourceBreakdown } from "./pages/reports/source-breakdown";
+import { About } from "./pages/about";
+import { ExpenseTagReport } from "./pages/reports/expense-tag-report";
+import { IncomeTagReport } from "./pages/reports/income-tag-report";
+
+const AppRoutes = createBrowserRouter([
+  {
+    Component: RootLayout, // RootLayout wraps the entire app
+    ErrorBoundary: RootErrorBoundary,
+    path: "/",
+    children: [
+      {
+        index: true,
+        HydrateFallback: HydrateSpinner,
+        loader: loadCatsAndSources,
+        Component: Home, // Default route that shows current yearly and monthly summary
+      },
+      {
+        path: "expenses",
+        loader: loadCategoriesAndTags,
+        id: "expenses-root",
+        HydrateFallback: HydrateSpinner,
+        Component: ExpensesPage, // wraps the nested expenses routes
+        children: [
+          {
+            index: true,
+            //action: expenseDeleteAction,
+            Component: Expenses,
+          },
+          {
+            path: ":expenseId",
+            loader: loadexpenseDetail,
+            //action: expenseEditActions,
+            Component: EditExpense,
+          },
+          {
+            path: "add",
+            //action: newExpenseAction,
+            Component: AddExpense,
+          },
+        ],
+      },
+      {
+        path: "incomes",
+        loader: loadSourcesAndTags, // need to load sources for the income form
+        id: "incomes-root",
+        HydrateFallback: HydrateSpinner,
+        Component: IncomesPage, // wraps the nested incomes routes
+        children: [
+          {
+            index: true,
+            //action: incomeDeleteAction,
+            Component: Incomes,
+          },
+          {
+            path: "add",
+            //action: newIncomeAction,
+            Component: AddIncome,
+          },
+          {
+            path: ":incomeId",
+            loader: loadIncomeDetail,
+            //action: incomeEditActions,
+            Component: EditIncome,
+          },
+        ],
+      },
+      {
+        path: "settings",
+        id: "settings-root",
+        HydrateFallback: HydrateSpinner,
+        loader: loadCatsAndSources,
+        Component: SettingsRoot, // wraps the nested reports routes
+        children: [
+          {
+            index: true,
+            Component: Settings,
+          },
+          {
+            path: "categories",
+            //loader: loadCategories,
+            Component: Categories,
+          },
+          {
+            path: "sources",
+            loader: loadSources,
+            Component: Sources,
+          },
+          {
+            path: "tags",
+            loader: loadTags,
+            Component: TagList,
+          },
+          {
+            path: "import",
+            Component: Import,
+          },
+          {
+            path: "export",
+            Component: Export,
+          },
+          {
+            path: "rxdb-import",
+            Component: ImportRxDB,
+          },
+        ],
+      },
+      {
+        path: "reports",
+        id: "reports-root",
+        HydrateFallback: HydrateSpinner,
+        loader: loadCatsAndSources,
+        Component: ReportRoot, // wraps the nested reports routes
+        children: [
+          {
+            index: true,
+            Component: Reports,
+          },
+          {
+            path: "yearly",
+            Component: YearlyReport,
+          },
+          {
+            path: "categorybreakdown",
+            loader: loadCategories,
+            Component: CategoryBreakdown,
+          },
+          {
+            path: "sourcebreakdown",
+            loader: loadSources,
+            Component: SourceBreakdown,
+          },
+          {
+            path: "expensetagreport",
+            loader: loadCategoriesAndTags,
+            Component: ExpenseTagReport,
+          },
+          {
+            path: "incometagreport",
+            loader: loadSourcesAndTags,
+            Component: IncomeTagReport,
+          },
+          /*
+          {
+            path: 'year-to-year',
+            Component: YearToYear,
+          } */
+        ],
+      },
+          {
+            path: "about",
+            Component: About,
+          },
+      {
+        path: "*",
+        element: <div>Not Found</div>,
+      },
+    ],
+  },
+]);
+
+export default AppRoutes;

@@ -1,0 +1,179 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+
+<svg
+   width="1024"
+   height="1024"
+   viewBox="0 0 270.93333 270.93333"
+   version="1.1"
+   id="svg1"
+   sodipodi:docname="jsbudget.svg"
+   inkscape:version="1.4 (e7c3feb1, 2024-10-09)"
+   inkscape:export-filename="/Users/jim/dev/jaime/public/jsbudget.svg"
+   inkscape:export-xdpi="48"
+   inkscape:export-ydpi="48"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns:xlink="http://www.w3.org/1999/xlink"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg"
+   xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+   xmlns:cc="http://creativecommons.org/ns#">
+  <sodipodi:namedview
+     id="namedview1"
+     pagecolor="#000000"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1"
+     inkscape:document-units="mm"
+     showgrid="true"
+     showborder="true"
+     inkscape:zoom="0.59960938"
+     inkscape:cx="513.66775"
+     inkscape:cy="512"
+     inkscape:window-width="1200"
+     inkscape:window-height="763"
+     inkscape:window-x="0"
+     inkscape:window-y="30"
+     inkscape:window-maximized="0"
+     inkscape:current-layer="layer1">
+    <inkscape:grid
+       id="grid1"
+       units="mm"
+       originx="0"
+       originy="0"
+       spacingx="2.6458333"
+       spacingy="2.6458334"
+       empcolor="#0099e5"
+       empopacity="0.30196078"
+       color="#e50068"
+       opacity="0.14901961"
+       empspacing="5"
+       enabled="true"
+       visible="true" />
+  </sodipodi:namedview>
+  <defs
+     id="defs1">
+    <rect
+       x="266.84039"
+       y="390.25407"
+       width="113.40717"
+       height="240.15635"
+       id="rect3" />
+    <rect
+       x="243.49186"
+       y="396.92508"
+       width="108.40391"
+       height="206.8013"
+       id="rect2" />
+    <inkscape:perspective
+       sodipodi:type="inkscape:persp3d"
+       inkscape:vp_x="0 : 135.46667 : 1"
+       inkscape:vp_y="0 : 1000 : 0"
+       inkscape:vp_z="270.93333 : 135.46667 : 1"
+       inkscape:persp3d-origin="135.46667 : 90.31111 : 1"
+       id="perspective5" />
+    <rect
+       x="195.61825"
+       y="144.42843"
+       width="654.49845"
+       height="758.7063"
+       id="rect1" />
+    <symbol
+       id="AigaSymbols.svg:Cashier">
+      <title
+         id="title27">Cashier</title>
+      <g
+         style="fill:none;stroke-width:6"
+         id="g28">
+        <circle
+           cx="36"
+           cy="36"
+           r="24"
+           id="circle28" />
+        <path
+           d="m 45,30 c 0,-4 -4,-6 -9,-6 -5,0 -9,2 -9,6 0,4 4,5.5 9,6 5,0.5 10,1 10,6 0,5 -5,6 -10,6 -5,0 -9,-3 -9,-7 m 9,-24 v 38"
+           id="path28" />
+      </g>
+    </symbol>
+    <font
+       horiz-adv-x="1000"
+       id="font16"
+       inkscape:label="font 2">
+      <font-face
+         units-per-em="1000"
+         ascent="750"
+         cap-height="600"
+         x-height="400"
+         descent="200"
+         id="font-face16"
+         font-family="SVGFont 2" />
+      <missing-glyph
+         d="M0,0h1000v1000h-1000z"
+         id="missing-glyph16" />
+    </font>
+  </defs>
+  <g
+     inkscape:groupmode="layer"
+     id="layer2"
+     inkscape:label="Layer 2">
+    <text
+       xml:space="preserve"
+       style="font-style:normal;font-variant:normal;font-weight:normal;font-stretch:normal;font-size:178.673px;line-height:1.55;font-family:Baskerville;-inkscape-font-specification:'Baskerville, @wght=725';font-variant-ligatures:normal;font-variant-caps:normal;font-variant-numeric:normal;font-variant-east-asian:normal;font-variation-settings:'wght' 725;text-align:start;writing-mode:lr-tb;direction:ltr;text-anchor:start;opacity:0.896;mix-blend-mode:darken;fill:#33737b;fill-opacity:0.337255;stroke:#206e60;stroke-width:0.930591;stroke-opacity:0.849673"
+       x="93.951218"
+       y="184.30832"
+       id="text4"
+       transform="scale(1.0422136,0.95949623)"><tspan
+         sodipodi:role="line"
+         id="tspan4"
+         style="fill:#33737b;fill-opacity:0.337255;stroke-width:0.930591"
+         x="93.951218"
+         y="184.30832">J</tspan></text>
+  </g>
+  <g
+     inkscape:label="Layer 1"
+     inkscape:groupmode="layer"
+     id="layer1"
+     style="display:inline"
+     transform="matrix(1.2570814,0,0,1.251844,-28.374237,-41.287041)">
+    <use
+       xlink:href="#AigaSymbols.svg:Cashier"
+       style="opacity:0.364;fill:#e1ba13;fill-opacity:0.478431;stroke:#557b8b;stroke-opacity:1"
+       id="use1"
+       transform="matrix(3.173059,0,0,3.4428317,14.554043,15.648804)" />
+  </g>
+  <metadata
+     id="metadata9">
+    <rdf:RDF>
+      <cc:Work
+         rdf:about="">
+        <cc:license
+           rdf:resource="http://scripts.sil.org/OFL" />
+      </cc:Work>
+      <cc:License
+         rdf:about="http://scripts.sil.org/OFL">
+        <cc:permits
+           rdf:resource="http://scripts.sil.org/pub/OFL/Reproduction" />
+        <cc:permits
+           rdf:resource="http://scripts.sil.org/pub/OFL/Distribution" />
+        <cc:permits
+           rdf:resource="http://scripts.sil.org/pub/OFL/Embedding" />
+        <cc:permits
+           rdf:resource="http://scripts.sil.org/pub/OFL/DerivativeWorks" />
+        <cc:requires
+           rdf:resource="http://scripts.sil.org/pub/OFL/Notice" />
+        <cc:requires
+           rdf:resource="http://scripts.sil.org/pub/OFL/Attribution" />
+        <cc:requires
+           rdf:resource="http://scripts.sil.org/pub/OFL/ShareAlike" />
+        <cc:requires
+           rdf:resource="http://scripts.sil.org/pub/OFL/DerivativeRenaming" />
+        <cc:requires
+           rdf:resource="http://scripts.sil.org/pub/OFL/BundlingWhenSelling" />
+      </cc:License>
+    </rdf:RDF>
+  </metadata>
+</svg>

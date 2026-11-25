@@ -1,0 +1,87 @@
+import type { LoaderFunctionArgs } from "react-router";
+import {
+  getAllCategories,
+  getAllExpenses,
+  getAllSources,
+  getAllTags,
+  getExpense,
+  getIncome,
+  getTagSuggestions,
+} from "../lib/dexie/db";
+
+export const loadExpenses = async ({ params }: LoaderFunctionArgs) => {
+  let year: number = Number(params.year);
+  let month: number = Number(params.month);
+
+  if (!year || !month) {
+    const now = new Date();
+    year = now.getFullYear();
+    month = now.getMonth() + 1;
+  }
+  // Define date range for the current month
+  const startDate = new Date(year, month - 1, 1).toISOString().split("T")[0]; // First day of month
+  const endDate = new Date(year, month, 0).toISOString().split("T")[0]; // Last day of month
+
+  console.log("Fetching expenses from", startDate, "to", endDate);
+
+  const expenses = await getAllExpenses(startDate, endDate);
+  const categories = await getAllCategories();
+  return { expenses, categories };
+};
+
+export const loadexpenseDetail = async ({ params }: LoaderFunctionArgs) => {
+  const expenseId = params.expenseId;
+  if (!expenseId) {
+    throw new Error("expense ID is required");
+  }
+  const expense = await getExpense(expenseId);
+  return { expense };
+};
+
+export const loadIncomeDetail = async ({ params }: LoaderFunctionArgs) => {
+  const incomeId = params.incomeId;
+  if (!incomeId) {
+    throw new Error("Income ID is required");
+  }
+  const income = await getIncome(incomeId);
+  return { income };
+};
+
+export const loadCategories = async () => {
+  const categories = await getAllCategories();
+  return { categories };
+};
+
+export const loadSources = async () => {
+  const sources = await getAllSources(); // sources is an array
+  return { sources };
+};
+
+export const loadTags = async () => {
+  const tags = await getAllTags();
+  return { tags };
+}
+
+export const loadCatsAndSources = async () => {
+  const [categories, sources] = await Promise.all([
+    getAllCategories(), 
+    getAllSources(),
+  ]);
+  return { categories, sources };
+};
+
+export const loadSourcesAndTags = async () => {
+  const [sources, tagsuggestions] = await Promise.all([
+    getAllSources(),
+    getTagSuggestions(),
+  ]);
+  return { sources, tagsuggestions };
+};
+
+export const loadCategoriesAndTags = async () => {
+  const [categories, tagsuggestions] = await Promise.all([
+    getAllCategories(),
+    getTagSuggestions(),
+  ]);
+  return { categories, tagsuggestions };
+};
