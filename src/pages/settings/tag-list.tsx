@@ -4,13 +4,11 @@
 import type { ITagMetadata } from "../../types/jsbudgettypes";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../lib/dexie/db";
-import { useState } from "react";
 
 export const TagList = () => {
   // Change from loader to useLiveQuery so we can edit on this page and see changes
     // const { tags } = useLoaderData() as { tags: ICategory[] };
     
-    const [error, setError] = useState<string>("");
 
     const tags = useLiveQuery(
         () => 
@@ -18,24 +16,7 @@ export const TagList = () => {
         
     );
     if (!tags) return null;
-  function doCancelDelete(): void {
-    setError("");
-    throw new Error("Function not implemented.");
-  }
-
-  function doDelete(): void {
-    throw new Error("Function not implemented.");
-  }
-
-  function handleDelete(tag: ITagMetadata): void {
-    console.log(tag);
-    throw new Error("Function not implemented.");
-  }
-
-  function handleEdit(tag: ITagMetadata): void {
-    console.log(tag);
-    throw new Error("Function not implemented.");
-  }
+  
 
   return (
     <div className="flex flex-col">

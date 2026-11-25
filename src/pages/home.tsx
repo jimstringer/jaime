@@ -26,6 +26,14 @@ export function Home() {
   const startDate = new Date(currentYear, 0, 1).toISOString().split("T")[0]; // First day of year
   const endDate = new Date(currentYear, 12, 0).toISOString().split("T")[0]; // Last day of year
   // Define date range for the current month
+  const lastExportDate = localStorage.getItem('lastExportDate');
+
+  let daysSince = -1;
+  if (lastExportDate) {
+    const lastExport = new Date(lastExportDate);
+    daysSince = today.getDate() - lastExport.getDate();
+    console.log(lastExport);
+  }
 
   const handlePreviousYear = () => {
     setYear(currentYear - 1);
@@ -123,6 +131,21 @@ export function Home() {
     <div className="container mx-auto bg-base-200 text-base-content">
       <h1 className="mb-4 text-2xl font-bold">Home Page Report</h1>
       <div className="text-muted-foreground mb-6 flex flex-col">
+        <div
+          className={
+            'relative flex flex-col items-center ' +
+            (daysSince !== -1 && daysSince < 7 ? ' hidden' : ' p-4')
+          }
+        >
+          <Link
+                      className="link animate-bounce text-2xl font-bold bg-warning text-warning-content"
+                      to={{
+                        pathname: "/settings/export",
+                      }}
+          >
+            Please Backup!
+          </Link>
+        </div>
         <div> Overview of expenses and income for</div>
         <div className="flex justify-items-center-safe gap-4">
           <div>

@@ -5,12 +5,14 @@ import { exportDB } from 'dexie-export-import';
 import { db } from '../../lib/dexie/db';
 import { useState } from 'react';
 
-const filedate = new Date().toLocaleString();
+const filedate = new Date();
 
 export const Export = () => {
   const [progress, setProgress] = useState(0);
+
+  const datestring = filedate.toISOString();
   // create the file name with database name, version and date
-  const fileName = `${db.name}-export-v${db.verno}-${filedate}.json`;
+  const fileName = `${db.name}-export-v${db.verno}-${datestring}.json`;
 
   return (
     <div className='flex flex-col'>
@@ -38,6 +40,7 @@ export const Export = () => {
             a.download = fileName;
             a.click();
             URL.revokeObjectURL(url);
+            localStorage.setItem('lastExportDate', filedate.toISOString());
           } catch (error) {
             console.error('Error exporting database:', error);
           }
