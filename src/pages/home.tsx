@@ -170,7 +170,7 @@ export function Home() {
                   {currencyFormatter(totalExp / 100)}
                 </div>
               </div>
-              <div className="grid grid-cols-2 items-center justify-between text-lg font-bold bg-info text-info-content">
+              <div className="grid grid-cols-2 items-center justify-between text-lg font-bold bg-accent text-accent-content">
                 <div className="">Total income:</div>
                 <div className="text-right font-mono">
                   {currencyFormatter(totalInc / 100)}

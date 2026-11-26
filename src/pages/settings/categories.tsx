@@ -70,7 +70,11 @@ export const Categories = () => {
           sort_order: editcat.sort_order,
           is_active: catactive,
         };
+      try {
         updateCategory(editcat.id, updates);
+      } catch (error: unknown) {
+        setError(error instanceof Error ? error.message : "Unable to save category");
+      }
     } else {
       // add new category
       const newcat: ICategoryFormData = {
@@ -80,7 +84,11 @@ export const Categories = () => {
         sort_order: 100,
         is_active: catactive
       }
-      addCategory(newcat);
+      try {
+        addCategory(newcat);
+      } catch (error: unknown) {
+        setError(error instanceof Error ? error.message : "Unable to save category");
+      }
     }
     setEditCat(undefined);
     setCatName("");

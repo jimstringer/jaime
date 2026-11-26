@@ -10,16 +10,6 @@
 import { Outlet } from 'react-router';
 
 export const IncomesPage = () => {
-  /* const incomes = useLoaderData();
-
-  const handleDelete = async (id: string) => {
-    //await deleteIncome(id);
-    console.log(`Deleted income: ${id}`);
-  };
-
-  const handleEdit = async (id: string) => {
-    console.log(`Edit income: ${id}`);
-  }; */
 
   return (
     <div className="container mx-auto">

@@ -7,6 +7,7 @@ import { updateExpense } from "../../lib/dexie/db";
 //const initDate = new Date().toISOString().split("T")[0];
 
 export const EditExpense = () => {
+  const [error, setError] = useState<string>("");
   const { expense } = useLoaderData() as { expense: IExpense };
   const [tags, setTags] = useState<string[]>(expense.tags);
   const [expenseDate, setExpenseDate] = useState<string>(expense.date);
@@ -64,11 +65,13 @@ export const EditExpense = () => {
         tags: tags,
       };
 
-      updateExpense(expense.id,partial);
-      console.log(partial);
-      //after save go back to list
-      navigate("/expenses");
-      //throw new Error("Function not implemented.");
+      try {
+        updateExpense(expense.id,partial);
+        //after save go back to list
+        navigate("/expenses");
+      } catch (error: unknown) {
+        setError(error instanceof Error ? error.message : "Unable to save expense");
+      }
     }
   }
 
@@ -116,6 +119,9 @@ export const EditExpense = () => {
           <h1 className="card-title">Edit Expense</h1>
           <p className="text-base-content/70">Edit this expense.</p>
         </header>
+        {error && (
+          <p style={{ color: "red", fontWeight: "bold" }}>❌ {error}</p>
+        )}
 
         <div className="space-y-2">
           <div className="space-y-2">
@@ -171,7 +177,7 @@ export const EditExpense = () => {
               onChange={handleExpenseCatChange}
             >
               <option disabled={true}>Pick a category</option>
-              {categories.map((category) => (
+              {categories.filter(cat => cat.is_active).map((category) => (
                 <option key={category.id} value={category.id}>
                   {category.name}
                 </option>

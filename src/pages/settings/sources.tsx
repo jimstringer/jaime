@@ -64,7 +64,11 @@ export const Sources = () => {
           sort_order: editSource.sort_order,
           is_active: active,
         };
+      try {
         updateSource(editSource.id, updates);
+      } catch (error: unknown) {
+        setError(error instanceof Error ? error.message : "Unable to save source");
+      }
     } else {
       // Add new source
       const snew: ISourceFormData = {
@@ -72,7 +76,11 @@ export const Sources = () => {
         sort_order: 100, //we don't use this 
         is_active: active
       };
-      addSource(snew);
+      try {
+        addSource(snew);
+      } catch (error: unknown) {
+        setError(error instanceof Error ? error.message : "Unable to add source");
+      }
     }
     setSource(undefined);
     setSourceName("");

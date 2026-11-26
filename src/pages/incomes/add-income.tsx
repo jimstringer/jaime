@@ -7,6 +7,7 @@ import { addIncome } from "../../lib/dexie/db";
 const initDate = new Date().toISOString().split("T")[0];
 
 export const AddIncome = () => {
+  const [error, setError] = useState<string>("");
   const [tags, setTags] = useState<string[]>([]);
   const [IncomeDate, setIncomeDate] = useState<string>(initDate);
   const [dateError, setDateError] = useState<boolean>(false);
@@ -57,12 +58,14 @@ export const AddIncome = () => {
         comment: IncomeComment,
         tags: tags,
       };
+      try {
+        addIncome(income);
+        //after save go back to list
+        navigate("/Incomes");
+      } catch (error: unknown) {
+        setError(error instanceof Error ? error.message : "Unable to save income");
+      }
 
-      addIncome(income);
-      console.log(income);
-      //after save go back to list
-      navigate("/Incomes");
-      //throw new Error("Function not implemented.");
     }
   }
 
@@ -110,6 +113,9 @@ export const AddIncome = () => {
           <h1 className="card-title">Enter Income</h1>
           <p className="text-base-content/70">Record your income.</p>
         </header>
+        {error && (
+          <p style={{ color: "red", fontWeight: "bold" }}>❌ {error}</p>
+        )}
 
         <div className="space-y-2">
           <div className="space-y-2">

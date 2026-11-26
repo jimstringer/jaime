@@ -34,7 +34,7 @@ export default function ImportRxDB() {
   const [importing, setImporting] = useState(false);
 
   function getCatid(cats: ICategory[], expense: ExpenseRxDbType) {
-    let cat = cats.find((c) => c.name === expense.category_id);
+    let cat = cats.find((c) => c.name.toLowerCase() === expense.category_id.toLowerCase());
     if (cat) {
       return cat.id;
     } else {

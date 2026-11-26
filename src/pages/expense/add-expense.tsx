@@ -7,6 +7,7 @@ import { addExpense } from "../../lib/dexie/db";
 const initDate = new Date().toISOString().split("T")[0];
 
 export const AddExpense = () => {
+  const [error, setError] = useState<string>("");
   const [tags, setTags] = useState<string[]>([]);
   const [expenseDate, setExpenseDate] = useState<string>(initDate);
   const [dateError, setDateError] = useState<boolean>(false);
@@ -60,11 +61,13 @@ export const AddExpense = () => {
         comment: expenseComment,
         tags: tags,
       };
-
-      addExpense(expense);
-      //console.log(expense);
-      //after save go back to list
-      navigate("/expenses");
+      try {
+        addExpense(expense);
+        //after save go back to list
+        navigate("/expenses");
+      } catch (error: unknown) {
+        setError(error instanceof Error ? error.message : "Unable to save expense");
+      }
     }
   }
 
@@ -112,6 +115,9 @@ export const AddExpense = () => {
           <h1 className="card-title">Enter Expense</h1>
           <p className="text-base-content/70">Record what you bought.</p>
         </header>
+        {error && (
+          <p style={{ color: "red", fontWeight: "bold" }}>❌ {error}</p>
+        )}
 
         <div className="space-y-2">
           <div className="space-y-2">
@@ -167,7 +173,7 @@ export const AddExpense = () => {
               onChange={handleExpenseCatChange}
             >
               <option disabled={true}>Pick a category</option>
-              {categories.map((category) => (
+              {categories.filter(cat => cat.is_active).map((category) => (
                 <option
                   disabled={!category.is_active}
                   key={category.id}
