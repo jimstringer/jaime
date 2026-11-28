@@ -33,7 +33,7 @@ export const EditExpense = () => {
     }
   }
 
-  function saveExpense(): void {
+  async function saveExpense() {
     console.log(tags);
     var valid = true;
     // validate there is a amount and category and date
@@ -66,7 +66,7 @@ export const EditExpense = () => {
       };
 
       try {
-        updateExpense(expense.id,partial);
+        await updateExpense(expense.id,partial);
         //after save go back to list
         navigate("/expenses");
       } catch (error: unknown) {

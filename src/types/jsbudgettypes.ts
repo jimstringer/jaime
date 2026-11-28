@@ -57,7 +57,7 @@ export interface ITagMetadata {
 export interface IInvestment {
   id: string;
   invested_amount: number; // in cents to avoid floating point issues
-  current_amount: number; // in cents to avoid floating point issues
+  current_amount: number; // in cents, value at last statement
   matured_amount: number; // in cents to avoid floating point issues
   invested_date: string; // ISO date string (e.g., "2024-01-01")
   maturity_date: string; // ISO date string (e.g., "2024-01-01")
@@ -66,6 +66,7 @@ export interface IInvestment {
   institution: string; // e.g., "TD Bank", "RBC", "Vanguard", "Coinbase"
   comment: string;
   taxible: boolean; // whether the investment is taxable or not
+  owner: string;  // who's investment this is
   updated_at: number; //timestamp
   created_at: number; //timestamp
 }

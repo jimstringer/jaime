@@ -126,6 +126,14 @@ export function Navbar() {
           </li>
           <li>
             <NavLink
+              to="/investments"
+              className={({ isActive }) => (isActive ? "text-primary" : "")}
+            >
+              Investments
+            </NavLink>
+          </li>
+          <li>
+            <NavLink
               to="/reports"
               className={({ isActive }) => (isActive ? "text-primary" : "")}
             >

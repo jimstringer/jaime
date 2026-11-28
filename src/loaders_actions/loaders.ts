@@ -6,6 +6,7 @@ import {
   getAllTags,
   getExpense,
   getIncome,
+  getInvestment,
   getTagSuggestions,
 } from "../lib/dexie/db";
 
@@ -46,6 +47,15 @@ export const loadIncomeDetail = async ({ params }: LoaderFunctionArgs) => {
   const income = await getIncome(incomeId);
   return { income };
 };
+
+export const loadInvestmentDetail = async ({ params }: LoaderFunctionArgs) => {
+  const investmentId = params.investmentId;
+  if (!investmentId) {
+    throw new Error("Investment ID required");
+  }
+  const investment = await getInvestment(investmentId);
+  return { investment };
+}
 
 export const loadCategories = async () => {
   const categories = await getAllCategories();

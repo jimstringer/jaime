@@ -31,7 +31,7 @@ export const AddIncome = () => {
     }
   }
 
-  function saveIncome(): void {
+  async function saveIncome() {
     var valid = true;
     // validate there is a amount and source and date
     const re = new RegExp(/^\d{4}-\d{2}-\d{2}$/);
@@ -59,7 +59,7 @@ export const AddIncome = () => {
         tags: tags,
       };
       try {
-        addIncome(income);
+        await addIncome(income);
         //after save go back to list
         navigate("/Incomes");
       } catch (error: unknown) {

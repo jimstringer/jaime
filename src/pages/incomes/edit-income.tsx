@@ -38,7 +38,7 @@ export const EditIncome = () => {
     }
   }
 
-  function saveIncome(): void {
+  async function saveIncome() {
     console.log(tags);
     var valid = true;
     // validate there is a amount and sourceegory and date
@@ -70,7 +70,7 @@ export const EditIncome = () => {
         tags: tags,
       };
       try {
-        updateIncome(income.id, partial);
+        await updateIncome(income.id, partial);
         //after save go back to list
         navigate("/Incomes");
       } catch (error: unknown) {
