@@ -70,6 +70,15 @@ export interface IInvestment {
   created_at: number; //timestamp
 }
 
+// For investments I really only want to know how much I made each year
+export interface IInvestmentIncome {
+  id: string;
+  amount: number; // in cents
+  date: string; // YYYY-12-31 ISO date string end of year received
+  comment: string;  //RBC-TFSA-GIC-last 4 digits
+  taxible: boolean;
+}
+
 // Form Types
 
 export interface IExpenseFormData {

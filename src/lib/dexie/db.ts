@@ -8,6 +8,7 @@ import type {
   ISource,
   ITagMetadata,
   IInvestment,
+  IInvestmentIncome,
 } from "../../types/jsbudgettypes";
 import { nanoid } from "nanoid";
 import logger, { LogType } from "dexie-logger";
@@ -65,6 +66,7 @@ class JsBudgetDB extends Dexie {
   sources!: Table<ISource, string>;
   tagmetadata!: Table<ITagMetadata, string>;
   investments!: Table<IInvestment, string>;
+  investmentincome!: Table<IInvestmentIncome, string>;
   // Schema declaration:
   constructor() {
     super("JsBudgetDB");
@@ -78,6 +80,7 @@ class JsBudgetDB extends Dexie {
       sources: "id, &name, updated_at",
       tagmetadata: "tag, count, lastUsed",
       investments: "id, invested_date, maturity_date, updated_at",
+      investmentincome: "id, date",
     });
 
     this.version(1).stores({
