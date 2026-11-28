@@ -764,6 +764,7 @@ export async function addInvestment(
     institution: investment.institution,
     comment: investment.comment,
     taxible: investment.taxible,
+    owner: investment.owner,
     id,
     created_at: now,
     updated_at: now,
