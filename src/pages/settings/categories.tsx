@@ -46,7 +46,7 @@ export const Categories = () => {
     document.querySelector<HTMLDialogElement>("#editcat")?.showModal();
   }
 
-  function doSave() {
+  async function doSave(){
     // first check name > 1 character and unique
     setError("");
     if ( catname && catname.length > 1) {
@@ -57,9 +57,9 @@ export const Categories = () => {
     }
     const notunique =
       Array.isArray(categories) &&
-      categories.some((s) => s.name.toLowerCase() === catname);
+      categories.some((s) => s.name.toLowerCase() === catname.toLowerCase());
     if (notunique) {
-      setError("Category name must be unique!");
+      setError(`Category name ${catname} must be unique!`);
       return
     }
     if (isEdit && editcat) {
@@ -71,7 +71,7 @@ export const Categories = () => {
           is_active: catactive,
         };
       try {
-        updateCategory(editcat.id, updates);
+        await updateCategory(editcat.id, updates);
       } catch (error: unknown) {
         setError(error instanceof Error ? error.message : "Unable to save category");
       }
@@ -85,7 +85,7 @@ export const Categories = () => {
         is_active: catactive
       }
       try {
-        addCategory(newcat);
+        await addCategory(newcat);
       } catch (error: unknown) {
         setError(error instanceof Error ? error.message : "Unable to save category");
       }

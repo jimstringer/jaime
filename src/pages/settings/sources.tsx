@@ -41,7 +41,7 @@ export const Sources = () => {
     document.querySelector<HTMLDialogElement>("#editsource")?.showModal();
   }
 
-  function doUpdate(): void {
+  async function doUpdate() {
     // first check source name > 1 character and unique
     setError("");
     if (sname && sname.length > 1) {
@@ -65,7 +65,7 @@ export const Sources = () => {
           is_active: active,
         };
       try {
-        updateSource(editSource.id, updates);
+        await updateSource(editSource.id, updates);
       } catch (error: unknown) {
         setError(error instanceof Error ? error.message : "Unable to save source");
       }
@@ -77,7 +77,7 @@ export const Sources = () => {
         is_active: active
       };
       try {
-        addSource(snew);
+        await addSource(snew);
       } catch (error: unknown) {
         setError(error instanceof Error ? error.message : "Unable to add source");
       }
