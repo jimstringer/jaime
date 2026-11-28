@@ -33,7 +33,7 @@ export const AddExpense = () => {
     }
   }
 
-  function saveExpense(): void {
+  async function saveExpense() {
     var valid = true;
     // validate there is a amount and category and date
     const re = new RegExp(/^\d{4}-\d{2}-\d{2}$/);
@@ -62,7 +62,7 @@ export const AddExpense = () => {
         tags: tags,
       };
       try {
-        addExpense(expense);
+        await addExpense(expense);
         //after save go back to list
         navigate("/expenses");
       } catch (error: unknown) {

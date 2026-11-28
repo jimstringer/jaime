@@ -7,6 +7,7 @@ import {
   loadCatsAndSources,
   loadexpenseDetail,
   loadIncomeDetail,
+  loadInvestmentDetail,
   loadSources,
   loadSourcesAndTags,
   loadTags,
@@ -37,6 +38,10 @@ import { SourceBreakdown } from "./pages/reports/source-breakdown";
 import { About } from "./pages/about";
 import { ExpenseTagReport } from "./pages/reports/expense-tag-report";
 import { IncomeTagReport } from "./pages/reports/income-tag-report";
+import { InvestmentsPage } from "./pages/investments/investments-page";
+import { Investments } from "./pages/investments/investments";
+import { AddInvestment } from "./pages/investments/add-investment";
+import { EditInvestment } from "./pages/investments/edit-investments";
 
 const AppRoutes = createBrowserRouter([
   {
@@ -97,6 +102,27 @@ const AppRoutes = createBrowserRouter([
             loader: loadIncomeDetail,
             //action: incomeEditActions,
             Component: EditIncome,
+          },
+        ],
+      },
+      {
+        path: "investments",
+        id: "investments-root",
+        HydrateFallback: HydrateSpinner,
+        Component: InvestmentsPage, 
+        children: [
+          {
+            index: true,
+            Component: Investments,
+          },
+          {
+            path: "add",
+            Component: AddInvestment,
+          },
+          {
+            path: ":investmentId",
+            loader: loadInvestmentDetail,
+            Component: EditInvestment,
           },
         ],
       },
