@@ -72,6 +72,14 @@ export function Navbar() {
             </li>
             <li onClick={handleLinkClick}>
               <NavLink
+                to="/investmentincome"
+                className={({ isActive }) => (isActive ? "text-primary" : "")}
+              >
+                Investment Income
+              </NavLink>
+            </li>
+            <li onClick={handleLinkClick}>
+              <NavLink
                 to="/reports"
                 className={({ isActive }) => (isActive ? "text-primary" : "")}
               >
@@ -100,7 +108,7 @@ export function Navbar() {
       </div>
       <div className="navbar-center hidden lg:flex">
         <ul className="menu menu-lg menu-horizontal px-1">
-          <li>
+          <li onClick={handleLinkClick}>
             <NavLink
               to="/"
               className={({ isActive }) => (isActive ? "text-primary" : "")}
@@ -108,7 +116,7 @@ export function Navbar() {
               Home
             </NavLink>
           </li>
-          <li>
+          <li onClick={handleLinkClick}>
             <NavLink
               to="/expenses"
               className={({ isActive }) => (isActive ? "text-primary" : "")}
@@ -116,7 +124,7 @@ export function Navbar() {
               Expenses
             </NavLink>
           </li>
-          <li>
+          <li onClick={handleLinkClick}>
             <NavLink
               to="/incomes"
               className={({ isActive }) => (isActive ? "text-primary" : "")}
@@ -124,15 +132,15 @@ export function Navbar() {
               Incomes
             </NavLink>
           </li>
-          <li>
+          <li onClick={handleLinkClick}>
             <NavLink
-              to="/investments"
+              to="/investmentincome"
               className={({ isActive }) => (isActive ? "text-primary" : "")}
             >
-              Investments
+              Investment Income
             </NavLink>
           </li>
-          <li>
+          <li onClick={handleLinkClick}>
             <NavLink
               to="/reports"
               className={({ isActive }) => (isActive ? "text-primary" : "")}

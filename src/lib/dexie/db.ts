@@ -79,8 +79,8 @@ class JsBudgetDB extends Dexie {
       incomes: "id, date, source_id, updated_at, [source_id+date], *tags",
       sources: "id, &name, updated_at",
       tagmetadata: "tag, count, lastUsed",
-      investments: "id, invested_date, maturity_date, updated_at",
-      investmentincome: "id, date",
+      investments: "id, invested_date, maturity_date, *tags",
+      investmentincome: "id, date, *tags",
     });
 
     this.version(1).stores({
@@ -162,21 +162,11 @@ export async function addExpense(
     updated_at: now,
   };
 
-  try {
     await db.expenses.add(newExpense);
-  } catch (error) {
-    console.error("Error adding expense:", error);
-    throw error;
-  }
 
   // Update tag metadata
   for (const tag of expense.tags) {
-    try {
       await updateTagMetadata(tag);
-    } catch (error) {
-      console.error("Error updating tag metadata:", error);
-      throw error;
-    }
   }
 
   return id;
@@ -187,42 +177,22 @@ export async function updateExpense(
   updates: Partial<Omit<IExpense, "id" | "created_at">>,
 ): Promise<void> {
   const now = new Date().getTime();
-  try {
     await db.expenses.update(id, { ...updates, updated_at: now });
-  } catch (error) {
-    console.error("Error updating expense:", error);
-    throw error;
-  }
 
   // Update tag metadata for new tags
   if (updates.tags) {
     for (const tag of updates.tags) {
-      try {
         await updateTagMetadata(tag);
-      } catch (error) {
-        console.error("Error updating tag metadata:", error);
-        throw error;
-      }
     }
   }
 }
 
 export async function deleteExpense(id: string): Promise<void> {
-  try {
     await db.expenses.delete(id);
-  } catch (error) {
-    console.error("Error deleting expense:", error);
-    throw error;
-  }
 }
 
 export async function getExpense(id: string): Promise<IExpense | undefined> {
-  try {
     return await db.expenses.get(id);
-  } catch (error) {
-    console.error("Error getting expense:", error);
-    throw error;
-  }
 }
 
 // Returns all expenses ordered by date and time (descending)
@@ -230,27 +200,17 @@ export async function getAllExpenses(
   startDate?: string,
   endDate?: string,
 ): Promise<IExpense[]> {
-  try {
     // Dexie compound sort (date+time):
     return await db.expenses
       .where("date")
       .between(startDate, endDate, true, true)
       .toArray();
-  } catch (error) {
-    console.error("Error getting all expenses:", error);
-    throw error;
-  }
 }
 
 export async function getExpensesByCategory(
   categoryId: string,
 ): Promise<IExpense[]> {
-  try {
     return await db.expenses.where("category_id").equals(categoryId).toArray();
-  } catch (error) {
-    console.error("Error getting expenses by category:", error);
-    throw error;
-  }
 }
 
 // Category CRUD operations
@@ -260,17 +220,12 @@ export async function addCategory(
   const id = nanoid();
   const now = new Date().getTime();
 
-  try {
     await db.categories.add({
       ...category,
       id,
       updated_at: now,
       created_at: now,
     });
-  } catch (error) {
-    console.error("Error adding category:", error);
-    throw error;
-  }
 
   return id;
 }
@@ -281,78 +236,42 @@ export async function updateCategory(
 ): Promise<void> {
   const now = new Date().getTime();
 
-  try {
     await db.categories.update(id, { ...updates, updated_at: now });
-  } catch (error) {
-    console.error("Error updating category:", error);
-    throw error;
-  }
 }
 
 export async function deleteCategory(
   id: string,
   moveToCategory?: string,
 ): Promise<void> {
-
-  let expenses:IExpense[];
+  let expenses: IExpense[];
   //Do not allow deleting if category has expenses and move not given
-  try {
     expenses = await db.expenses.where("category").equals(id).toArray();
-  } catch (error) {
-    console.error("Error querying expenses for category:", error);
-    throw error;
-  }
   if (expenses) {
     if (moveToCategory) {
       // Move all expenses to the target category
       for (const expense of expenses) {
-        try {
           await db.expenses.update(expense.id, { category_id: moveToCategory });
-        } catch (error) {
-          console.error("Error updating expense category:", error);
-          throw error;
-        }
       }
     } else {
       throw new Error("Cannot delete category with expenses without moving");
     }
   }
 
-  try {
     await db.categories.delete(id);
-  } catch (error) {
-    console.error("Error deleting category:", error);
-    throw error;
-  }
 }
 
 export async function getCategory(id: string): Promise<ICategory | undefined> {
-  try {
     return await db.categories.get(id);
-  } catch (error) {
-    console.error("Error getting category:", error);
-    throw error;
-  }
 }
 
 export async function getAllCategories(): Promise<ICategory[]> {
-  try {
     return await db.categories.orderBy("name").toArray();
-  } catch (error) {
-    console.error("Error getting all categories:", error);
-    throw error;
-  }
 }
 
 export async function getCategoryByName(
   name: string,
 ): Promise<ICategory | undefined> {
-  try {
     return await db.categories.where("name").equals(name).first();
-  } catch (error) {
-    console.error("Error getting category by name:", error);
-    throw error;
-  }
 }
 
 // Tag operations
@@ -360,7 +279,6 @@ async function updateTagMetadata(tagin: string): Promise<void> {
   //Store all tags as uppercase
   const tag = tagin.toUpperCase();
 
-  try {
     const existing = await db.tagmetadata.get(tag);
     const now = new Date().toISOString();
 
@@ -376,42 +294,27 @@ async function updateTagMetadata(tagin: string): Promise<void> {
         lastUsed: now,
       });
     }
-  } catch (error) {
-    console.error("Error updating tag metadata:", error);
-    throw error;
-  }
 }
 
 export async function getAllTags(): Promise<ITagMetadata[]> {
-  try {
     return await db.tagmetadata.orderBy("count").reverse().toArray();
-  } catch (error) {
-    console.error("Error getting all tags:", error);
-    throw error;
-  }
 }
 
 export async function getTagSuggestions(
   limit: number = 100,
 ): Promise<string[]> {
-  try {
     const tags = await db.tagmetadata
       .orderBy("count")
       .reverse()
       .limit(limit)
       .toArray();
     return tags.map((t) => t.tag);
-  } catch (error) {
-    console.error("Error getting tag suggestions:", error);
-    throw error;
-  }
 }
 
 // Get expenses count per category
 export async function getCategoryExpenseCounts(): Promise<
   Record<string, number>
 > {
-  try {
     const expenses = await db.expenses.toArray();
     const counts: Record<string, number> = {};
 
@@ -420,10 +323,6 @@ export async function getCategoryExpenseCounts(): Promise<
     }
 
     return counts;
-  } catch (error) {
-    console.error("Error getting category expense counts:", error);
-    throw error;
-  }
 }
 
 // Get unique comments from past expenses
@@ -431,7 +330,6 @@ export async function getcommentSuggestions(
   searchQuery?: string,
   limit: number = 10,
 ): Promise<string[]> {
-  try {
     const expenses = await db.expenses.orderBy("[date]").reverse().toArray();
 
     // Filter expenses with non-empty comments
@@ -451,31 +349,17 @@ export async function getcommentSuggestions(
 
     // Return limited results
     return filtered.slice(0, limit);
-  } catch (error) {
-    console.error("Error getting comment suggestions:", error);
-    throw error;
-  }
 }
 
 export async function deleteTag(tag: string): Promise<void> {
   // Remove tag from all expenses
   const expenses = await db.expenses.where("tags").equals(tag).toArray();
-  try {
     for (const expense of expenses) {
       const updatedTags = expense.tags.filter((t) => t !== tag);
       await db.expenses.update(expense.id, { tags: updatedTags });
     }
-  } catch (error) {
-    console.error("Error updating expenses for tag delete:", error);
-    throw error;
-  }
 
-  try {
     await db.tagmetadata.delete(tag);
-  } catch (error) {
-    console.error("Error deleting tag metadata:", error);
-    throw error;
-  }
 }
 
 export async function renameTag(oldTag: string, newTag: string): Promise<void> {
@@ -483,24 +367,14 @@ export async function renameTag(oldTag: string, newTag: string): Promise<void> {
 
   for (const expense of expenses) {
     const updatedTags = expense.tags.map((t) => (t === oldTag ? newTag : t));
-    try {
       await db.expenses.update(expense.id, { tags: updatedTags });
-    } catch (error) {
-      console.error("Error updating expense tag:", error);
-      throw error;
-    }
   }
 
-  try {
     const metadata = await db.tagmetadata.get(oldTag);
     if (metadata) {
       await db.tagmetadata.delete(oldTag);
       await db.tagmetadata.put({ ...metadata, tag: newTag });
     }
-  } catch (error) {
-    console.error("Error updating tag metadata:", error);
-    throw error;
-  }
 }
 
 // Export all data
@@ -556,12 +430,7 @@ export async function importData(data: {
 }
 
 export async function deleteIncome(id: string): Promise<void> {
-  try {
     await db.incomes.delete(id);
-  } catch (error) {
-    console.error("Error deleting income:", error);
-    throw error;
-  }
 }
 
 export async function updateIncome(
@@ -569,33 +438,18 @@ export async function updateIncome(
   updates: Partial<Omit<IIncome, "id" | "created_at">>,
 ): Promise<void> {
   const now = new Date().getTime();
-  try {
-    await db.incomes.update(id, { ...updates, updated_at: now });
+  await db.incomes.update(id, { ...updates, updated_at: now });
 
-    // Update tag metadata for new tags
-    if (updates.tags) {
-      for (const tag of updates.tags) {
-        try {
-          await updateTagMetadata(tag);
-        } catch (error) {
-          console.error("Error updating tag metadata:", error);
-          throw error;
-        }
-      }
+  // Update tag metadata for new tags
+  if (updates.tags) {
+    for (const tag of updates.tags) {
+      await updateTagMetadata(tag);
     }
-  } catch (error) {
-    console.error("Error updating income:", error);
-    throw error;
   }
 }
 
 export async function getIncome(id: string): Promise<IIncome | undefined> {
-  try {
-    return await db.incomes.get(id);
-  } catch (error) {
-    console.error("Error getting income:", error);
-    throw error;
-  }
+  return await db.incomes.get(id);
 }
 
 // Returns all incomes ordered by date and time (descending)
@@ -603,25 +457,15 @@ export async function getAllIncomes(
   startDate?: string,
   endDate?: string,
 ): Promise<IIncome[]> {
-  try {
-    // Dexie compound sort (date+time):
-    return db.incomes
-      .where("date")
-      .between(startDate, endDate, true, true)
-      .toArray();
-  } catch (error) {
-    console.error("Error fetching all incomes:", error);
-    throw error;
-  }
+  // Dexie compound sort (date+time):
+  return db.incomes
+    .where("date")
+    .between(startDate, endDate, true, true)
+    .toArray();
 }
 
 export async function getIncomesBySource(sourceId: string): Promise<IIncome[]> {
-  try {
-    return await db.incomes.where("source_id").equals(sourceId).toArray();
-  } catch (error) {
-    console.error("Error fetching incomes by source:", error);
-    throw error;
-  }
+  return await db.incomes.where("source_id").equals(sourceId).toArray();
 }
 
 export async function addIncome(
@@ -641,76 +485,40 @@ export async function addIncome(
     updated_at: now,
   };
 
-  try {
-    await db.incomes.add(newIncome);
-  } catch (error) {
-    console.error("Error adding income:", error);
-    throw error;
-  }
+  await db.incomes.add(newIncome);
 
   // Update tag metadata
   for (const tag of income.tags) {
-    try {
-      await updateTagMetadata(tag);
-    } catch (error) {
-      console.error("Error updating tag metadata:", error);
-      throw error;
-    }
+    await updateTagMetadata(tag);
   }
 
   return id;
 }
 
 export async function getAllSources(): Promise<ISource[]> {
-  try {
-    return db.sources.toArray();
-  } catch (error) {
-    console.error("Error getting all sources:", error);
-    throw error;
-  }
+  return db.sources.toArray();
 }
 
 export async function updateSource(
   id: string,
   updates: Partial<Omit<ISource, "id" | "created_at">>,
 ): Promise<void> {
-  try {
-    await db.sources.update(id, updates);
-  } catch (error) {
-    console.error("Error updating source:", error);
-    throw error;
-  }
+  await db.sources.update(id, updates);
 }
 
 export async function deleteSource(id: string): Promise<void> {
-
   let incomes: IIncome[];
   //Do not allow deleting if source has incomes
-  try {
-    incomes = await db.incomes.where("source_id").equals(id).toArray();
-  } catch (error) {
-    console.error("Error querying incomes for source:", error);
-    throw error;
-  }
+  incomes = await db.incomes.where("source_id").equals(id).toArray();
   if (incomes) {
     throw new Error("Cannot delete source with incomes");
   }
 
-  try {
-    await db.sources.delete(id);
-  } catch (error) {
-    console.error("Error deleting source:", error);
-    throw error;
-  }
+  await db.sources.delete(id);
 }
 
 export async function getSource(id: string): Promise<ISource | undefined> {
-  try {
-    return await db.sources.get(id);
-  } catch (error) {
-    console.error("Error getting source:", error);
-    throw error;
-  }
+  return await db.sources.get(id);
 }
 
 export async function addSource(
@@ -726,12 +534,7 @@ export async function addSource(
     created_at: now,
   };
 
-  try {
-    await db.sources.add(newSource);
-  } catch (error) {
-    console.error("Error adding source:", error);
-    throw error;
-  }
+  await db.sources.add(newSource);
 
   return id;
 }
@@ -740,15 +543,10 @@ export async function getAllInvestments(
   startDate?: string,
   endDate?: string,
 ): Promise<IInvestment[]> {
-  try {
-    return db.investments
-      .where("invested_date")
-      .between(startDate, endDate, true, true)
-      .toArray();
-  } catch (error) {
-    console.error("Error getting all investments:", error);
-    throw error;
-  }
+  return db.investments
+    .where("invested_date")
+    .between(startDate, endDate, true, true)
+    .toArray();
 }
 
 export async function addInvestment(
@@ -767,18 +565,18 @@ export async function addInvestment(
     institution: investment.institution,
     comment: investment.comment,
     taxible: investment.taxible,
-    owner: investment.owner,
+    tags: investment.tags,
     id,
     created_at: now,
     updated_at: now,
     rate_of_return: 0,
   };
 
-  try {
-    await db.investments.add(newInvestment);
-  } catch (error) {
-    console.error("Error adding investment:", error);
-    throw error;
+  await db.investments.add(newInvestment);
+
+  // Update tag metadata
+  for (const tag of newInvestment.tags) {
+    await updateTagMetadata(tag);
   }
 
   return id;
@@ -789,30 +587,81 @@ export async function updateInvestment(
   updates: Partial<Omit<IInvestment, "id" | "created_at">>,
 ): Promise<void> {
   const now = new Date().getTime();
-  try {
-    await db.investments.update(id, { ...updates, updated_at: now });
-  } catch (error) {
-    console.error("Error updating investment:", error);
-    throw error;
+  await db.investments.update(id, { ...updates, updated_at: now });
+
+  // Update tag metadata
+  if (updates.tags) {
+    for (const tag of updates.tags) {
+      await updateTagMetadata(tag);
+    }
   }
 }
 
 export async function deleteInvestment(id: string): Promise<void> {
-  try {
-    await db.investments.delete(id);
-  } catch (error) {
-    console.error("Error deleting investment:", error);
-    throw error;
-  }
+  await db.investments.delete(id);
 }
 
 export async function getInvestment(
   id: string,
 ): Promise<IInvestment | undefined> {
-  try {
-    return await db.investments.get(id);
-  } catch (error) {
-    console.error("Error getting investment:", error);
-    throw error;
+  return await db.investments.get(id);
+}
+
+export async function getInvestmentIncomes(
+  startDate?: string,
+  endDate?: string,
+): Promise<IInvestmentIncome[]> {
+  // Dexie docs say do not catch errors here but in component that calls
+  return db.investmentincome
+    .where("date")
+    .between(startDate, endDate, true, true)
+    .toArray();
+}
+
+export async function getInvestmentIncome(
+  id: string,
+): Promise<IInvestmentIncome | undefined> {
+  return await db.investmentincome.get(id);
+}
+
+export async function deleteInvestmentIncome(id: string): Promise<void> {
+  await db.investmentincome.delete(id);
+}
+
+export async function updateInvestmentIncome(
+  id: string,
+  updates: Partial<Omit<IInvestmentIncome, "id">>,
+): Promise<void> {
+  await db.investmentincome.update(id, { ...updates });
+
+  // Update tag metadata
+  if (updates.tags) {
+    for (const tag of updates.tags) {
+      await updateTagMetadata(tag);
+    }
   }
+}
+
+export async function addInvestmentIncome(
+  investment: Omit<IInvestmentIncome, "id">,
+): Promise<string> {
+  const id = nanoid();
+
+  const newInvestment: IInvestmentIncome = {
+    date: investment.date,
+    amount: investment.amount,
+    comment: investment.comment,
+    taxible: investment.taxible,
+    tags: investment.tags,
+    id,
+  };
+
+  await db.investmentincome.add(newInvestment);
+
+  // Update tag metadata
+  for (const tag of newInvestment.tags) {
+    await updateTagMetadata(tag);
+  }
+
+  return id;
 }

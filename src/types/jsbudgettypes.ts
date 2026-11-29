@@ -66,7 +66,7 @@ export interface IInvestment {
   institution: string; // e.g., "TD Bank", "RBC", "Vanguard", "Coinbase"
   comment: string;
   taxible: boolean; // whether the investment is taxable or not
-  owner: string;  // who's investment this is
+  tags: string[];  // who's investment this is
   updated_at: number; //timestamp
   created_at: number; //timestamp
 }
@@ -78,6 +78,7 @@ export interface IInvestmentIncome {
   date: string; // YYYY-12-31 ISO date string end of year received
   comment: string;  //RBC-TFSA-GIC-last 4 digits
   taxible: boolean;
+  tags: string[];  // use this instead of owner field
 }
 
 // Form Types
