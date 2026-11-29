@@ -8,7 +8,7 @@ export const AddInvestmentIncome = () => {
   
   let navigate = useNavigate();
 
-  async function saveInvestment() {
+  async function saveInvestmentIncome() {
     setValidationError(false);
     setValidationErrorMsg('');
     // Do validation here
@@ -21,7 +21,7 @@ export const AddInvestmentIncome = () => {
 
   return (
     <div className="flex flex-col">
-      <h1 className="mb-4 text-2xl font-bold">Add Investment</h1>
+      <h1 className="mb-4 text-2xl font-bold">Add Investment Income</h1>
       <p
         id="validationerror"
         className={`text-error " ${validationError ? "" : "hidden"}`}
@@ -30,7 +30,7 @@ export const AddInvestmentIncome = () => {
       </p>
       <div className="space-y-2">
         <label htmlFor="date" className="label">
-          Invested On
+          Year Received
         </label>
         <input
           type="date"
@@ -45,7 +45,7 @@ export const AddInvestmentIncome = () => {
         <button
           type="button"
           className="btn btn-primary"
-          onClick={saveInvestment}
+          onClick={saveInvestmentIncome}
         >
           Save
         </button>
