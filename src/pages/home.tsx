@@ -26,7 +26,7 @@ export function Home() {
   const startDate = new Date(currentYear, 0, 1).toISOString().split("T")[0]; // First day of year
   const endDate = new Date(currentYear, 12, 0).toISOString().split("T")[0]; // Last day of year
   // Define date range for the current month
-  const lastExportDate = localStorage.getItem('lastExportDate');
+  const lastExportDate = localStorage.getItem("lastExportDate");
 
   let daysSince = -1;
   if (lastExportDate) {
@@ -104,7 +104,6 @@ export function Home() {
     const incometab = document.getElementById("income");
 
     if (totalstab && expensetab && incometab) {
-      
       switch (tab.id) {
         case "totals":
           totalstab.className = "tab tab-active";
@@ -117,7 +116,7 @@ export function Home() {
           expensetab.className = "tab tab-active";
           incometab.className = "tab";
           break;
-          
+
         case "income":
           totalstab.className = "tab";
           expensetab.className = "tab";
@@ -133,15 +132,15 @@ export function Home() {
       <div className="text-muted-foreground mb-6 flex flex-col">
         <div
           className={
-            'relative flex flex-col items-center ' +
-            (daysSince !== -1 && daysSince < 7 ? ' hidden' : ' p-4')
+            "relative flex flex-col items-center " +
+            (daysSince !== -1 && daysSince < 7 ? " hidden" : " p-4")
           }
         >
           <Link
-                      className="link animate-bounce text-2xl font-bold bg-warning text-warning-content"
-                      to={{
-                        pathname: "/settings/export",
-                      }}
+            className="link animate-bounce text-2xl font-bold bg-warning text-warning-content"
+            to={{
+              pathname: "/settings/export",
+            }}
           >
             Please Backup!
           </Link>
@@ -158,8 +157,15 @@ export function Home() {
         </div>
       </div>
       <div role="tablist" className="tabs tabs-lift">
-        <a id="totals" role="tab" onClick={handleTabClick} className="tab tab-active">Totals</a>
-        
+        <a
+          id="totals"
+          role="tab"
+          onClick={handleTabClick}
+          className="tab tab-active"
+        >
+          Totals
+        </a>
+
         <div className="tab-content bg-base-100 border-base-300 p-6">
           <div className="card bg-base-100 card-xs shadow-sm">
             <div className="card-body">
@@ -180,10 +186,7 @@ export function Home() {
                 className={`grid grid-cols-2 text-lg font-bold 
                   ${totalInc - totalExp >= 0 ? "bg-success text-success-content" : "bg-error text-error-content"}`}
               >
-                <div
-                >
-                  Balance:
-                </div>
+                <div>Balance:</div>
                 <div className="text-right font-mono">
                   {currencyFormatter((totalInc - totalExp) / 100)}
                 </div>
@@ -192,7 +195,9 @@ export function Home() {
           </div>
         </div>
 
-  <a id="expense" role="tab" onClick={handleTabClick} className="tab">Expenses</a>
+        <a id="expense" role="tab" onClick={handleTabClick} className="tab">
+          Expenses
+        </a>
         <div className="tab-content bg-base-100 border-base-300 p-6">
           <div className="card bg-base-100 card-xs shadow-sm">
             <div className="card-body">
@@ -222,7 +227,9 @@ export function Home() {
           </div>
         </div>
 
-  <a id="income" role="tab" onClick={handleTabClick} className="tab">Income</a>
+        <a id="income" role="tab" onClick={handleTabClick} className="tab">
+          Income
+        </a>
         <div className="tab-content bg-base-100 border-base-300 p-6">
           <div className="card bg-base-100 card-xs shadow-sm">
             <div className="card-body">

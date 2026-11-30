@@ -57,6 +57,7 @@ export const newInvestmentAction = async ({ request }: ActionFunctionArgs) => {
       invested_amount: formData.invested_amount as unknown as number,
       current_amount: formData.current_amount as unknown as number,
       matured_amount: formData.matured_amount as unknown as number,
+      tags: formData.tags as unknown as string[],
     };
     const id = await addInvestment(newInvestment);
     toast.success(`Investment added: ${id}`);

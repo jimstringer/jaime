@@ -6,7 +6,8 @@
     dim --prefersdark,
     caramellatte,
     nord,
-    coffee;
+    coffee,
+    forest;
 }
 @plugin "daisyui/theme" {
   name: "jsdark";

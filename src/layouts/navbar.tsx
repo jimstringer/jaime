@@ -72,14 +72,6 @@ export function Navbar() {
             </li>
             <li onClick={handleLinkClick}>
               <NavLink
-                to="/investmentincome"
-                className={({ isActive }) => (isActive ? "text-primary" : "")}
-              >
-                Investment Income
-              </NavLink>
-            </li>
-            <li onClick={handleLinkClick}>
-              <NavLink
                 to="/reports"
                 className={({ isActive }) => (isActive ? "text-primary" : "")}
               >
@@ -130,14 +122,6 @@ export function Navbar() {
               className={({ isActive }) => (isActive ? "text-primary" : "")}
             >
               Incomes
-            </NavLink>
-          </li>
-          <li onClick={handleLinkClick}>
-            <NavLink
-              to="/investmentincome"
-              className={({ isActive }) => (isActive ? "text-primary" : "")}
-            >
-              Investment Income
             </NavLink>
           </li>
           <li onClick={handleLinkClick}>
@@ -216,6 +200,36 @@ export function Navbar() {
                 onClick={handleLinkClick}
               >
                 nord
+              </button>
+            </li>
+            <li>
+              <button
+                className="btn"
+                data-set-theme="forest"
+                data-act-class="btn-active"
+                onClick={handleLinkClick}
+              >
+                forest
+              </button>
+            </li>
+            <li>
+              <button
+                className="btn"
+                data-set-theme="winter"
+                data-act-class="btn-active"
+                onClick={handleLinkClick}
+              >
+                winter
+              </button>
+            </li>
+            <li>
+              <button
+                className="btn"
+                data-set-theme="coffee"
+                data-act-class="btn-active"
+                onClick={handleLinkClick}
+              >
+                coffee
               </button>
             </li>
           </ul>

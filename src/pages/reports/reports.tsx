@@ -6,12 +6,8 @@ export function Reports() {
   return (
     <div className="container mx-auto">
       <h1 className="text-2xl font-bold">Reports</h1>
+      <p>Yearly report is the home page!</p>
       <ul className="menu lg:menu-sm w-full p-2">
-        <li className="p-2">
-          <NavLink to="/reports/yearly" className="btn">
-            Yearly Summary
-          </NavLink>
-        </li>
         <li className="p-2">
           <NavLink to="/reports/categorybreakdown" className="btn">
             Category Breakdown

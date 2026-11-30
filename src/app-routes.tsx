@@ -26,7 +26,6 @@ import { ReportRoot } from "./pages/reports/report-root";
 import { Reports } from "./pages/reports/reports";
 import { Settings } from "./pages/settings/settings";
 import { SettingsRoot } from "./pages/settings/settings-root";
-import { YearlyReport } from "./pages/reports/yearly-report";
 import { Categories } from "./pages/settings/categories";
 import { TagList } from "./pages/settings/tag-list";
 import { Sources } from "./pages/settings/sources";
@@ -176,10 +175,6 @@ const AppRoutes = createBrowserRouter([
           {
             index: true,
             Component: Reports,
-          },
-          {
-            path: "yearly",
-            Component: YearlyReport,
           },
           {
             path: "categorybreakdown",
