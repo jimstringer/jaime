@@ -29,8 +29,8 @@ export function Reports() {
           </NavLink>
         </li>
         <li className="p-2">
-          <NavLink to="/reports/year-to-year" className="btn">
-            Year-to-Year Comparison
+          <NavLink to="/reports/monthly" className="btn">
+            Monthly Report
           </NavLink>
         </li>
       </ul>

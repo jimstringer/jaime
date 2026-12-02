@@ -1,5 +1,6 @@
 //All types for the app defined here
 
+
 // Database tables
 export interface ICategory {
   id: string;

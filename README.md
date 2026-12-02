@@ -1,5 +1,7 @@
 # Instructions to run with podman and serve as https
 # https is required for a pwa to run
+# Instructions for creating local certificates at this website.
+# https://github.com/FiloSottile/mkcert
 # I don't have a domain name so will have to manually trust the certificates I create
 ### for macos
 brew install mkcert

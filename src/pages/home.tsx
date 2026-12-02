@@ -171,13 +171,13 @@ export function Home() {
             <div className="card-body">
               <h2 className="card-title">Totals for this year</h2>
               <div className="grid grid-cols-2 items-center justify-between text-lg font-bold bg-warning text-warning-content">
-                <div className="">Total expenses:</div>
+                <div className="">Expenses:</div>
                 <div className="text-right font-mono">
                   {currencyFormatter(totalExp / 100)}
                 </div>
               </div>
               <div className="grid grid-cols-2 items-center justify-between text-lg font-bold bg-accent text-accent-content">
-                <div className="">Total income:</div>
+                <div className="">Income:</div>
                 <div className="text-right font-mono">
                   {currencyFormatter(totalInc / 100)}
                 </div>

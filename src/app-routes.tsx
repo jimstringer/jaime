@@ -41,6 +41,7 @@ import { InvestmentsPage } from "./pages/investments/investments-page";
 import { Investments } from "./pages/investments/investments";
 import { AddInvestment } from "./pages/investments/add-investment";
 import { EditInvestment } from "./pages/investments/edit-investments";
+import { MonthlyReport } from "./pages/reports/monthly-report";
 
 const AppRoutes = createBrowserRouter([
   {
@@ -169,7 +170,7 @@ const AppRoutes = createBrowserRouter([
         path: "reports",
         id: "reports-root",
         HydrateFallback: HydrateSpinner,
-        loader: loadCatsAndSources,
+        //loader: loadCatsAndSources,
         Component: ReportRoot, // wraps the nested reports routes
         children: [
           {
@@ -196,11 +197,11 @@ const AppRoutes = createBrowserRouter([
             loader: loadSourcesAndTags,
             Component: IncomeTagReport,
           },
-          /*
           {
-            path: 'year-to-year',
-            Component: YearToYear,
-          } */
+            path: 'monthly',
+            loader: loadCatsAndSources,
+            Component: MonthlyReport,
+          } 
         ],
       },
           {
