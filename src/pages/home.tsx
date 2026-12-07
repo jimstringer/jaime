@@ -4,7 +4,7 @@ import type { ICategory, ISource } from "../types/jsbudgettypes";
 import { useLiveQuery } from "dexie-react-hooks";
 import { ArrowBigLeft, ArrowBigRight } from "lucide-react";
 import { useState } from "react";
-import { Link, useLoaderData } from "react-router";
+import { Link, useLoaderData, useNavigate } from "react-router";
 import type { MouseEvent } from "react";
 
 const today = new Date();
@@ -22,16 +22,29 @@ export function Home() {
     categories: ICategory[];
     sources: ISource[];
   };
+  let navigate = useNavigate();
 
   const startDate = new Date(currentYear, 0, 1).toISOString().split("T")[0]; // First day of year
   const endDate = new Date(currentYear, 12, 0).toISOString().split("T")[0]; // Last day of year
   // Define date range for the current month
   const lastExportDate = localStorage.getItem("lastExportDate");
+  const installHelpShown = localStorage.getItem("installHelpShown");
+
+  if (!lastExportDate) {
+    // If no last export date is found, set it to today
+    localStorage.setItem("lastExportDate", today.toISOString());
+  }
+
+  if (!installHelpShown) {
+    // If no install help shown is found, navigate to the install page to help user setup as pwa
+    navigate("/install");
+  }
+
 
   let daysSince = -1;
   if (lastExportDate) {
     const lastExport = new Date(lastExportDate);
-    daysSince = today.getDate() - lastExport.getDate();
+    daysSince = Math.floor((today.getTime() - lastExport.getTime()) / (1000 * 60 * 60 * 24));
     console.log(lastExport);
   }
 

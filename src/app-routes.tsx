@@ -41,176 +41,184 @@ import { Investments } from "./pages/investments/investments";
 import { AddInvestment } from "./pages/investments/add-investment";
 import { EditInvestment } from "./pages/investments/edit-investments";
 import { MonthlyReport } from "./pages/reports/monthly-report";
+import { Install } from "./pages/install";
 
-const AppRoutes = createBrowserRouter([
+const AppRoutes = createBrowserRouter(
+  [
+    {
+      Component: RootLayout, // RootLayout wraps the entire app
+      ErrorBoundary: RootErrorBoundary,
+      path: "/",
+      children: [
+        {
+          index: true,
+          HydrateFallback: HydrateSpinner,
+          loader: loadCatsAndSources,
+          Component: Home, // Default route that shows current yearly and monthly summary
+        },
+        {
+          path: "expenses",
+          loader: loadCategoriesAndTags,
+          id: "expenses-root",
+          HydrateFallback: HydrateSpinner,
+          Component: ExpensesPage, // wraps the nested expenses routes
+          children: [
+            {
+              index: true,
+              //action: expenseDeleteAction,
+              Component: Expenses,
+            },
+            {
+              path: ":expenseId",
+              loader: loadexpenseDetail,
+              //action: expenseEditActions,
+              Component: EditExpense,
+            },
+            {
+              path: "add",
+              //action: newExpenseAction,
+              Component: AddExpense,
+            },
+          ],
+        },
+        {
+          path: "incomes",
+          loader: loadSourcesAndTags, // need to load sources for the income form
+          id: "incomes-root",
+          HydrateFallback: HydrateSpinner,
+          Component: IncomesPage, // wraps the nested incomes routes
+          children: [
+            {
+              index: true,
+              //action: incomeDeleteAction,
+              Component: Incomes,
+            },
+            {
+              path: "add",
+              //action: newIncomeAction,
+              Component: AddIncome,
+            },
+            {
+              path: ":incomeId",
+              loader: loadIncomeDetail,
+              //action: incomeEditActions,
+              Component: EditIncome,
+            },
+          ],
+        },
+        {
+          path: "investments",
+          id: "investments-root",
+          HydrateFallback: HydrateSpinner,
+          Component: InvestmentsPage,
+          children: [
+            {
+              index: true,
+              Component: Investments,
+            },
+            {
+              path: "add",
+              Component: AddInvestment,
+            },
+            {
+              path: ":investmentId",
+              loader: loadInvestmentDetail,
+              Component: EditInvestment,
+            },
+          ],
+        },
+        {
+          path: "settings",
+          id: "settings-root",
+          HydrateFallback: HydrateSpinner,
+          loader: loadCatsAndSources,
+          Component: SettingsRoot, // wraps the nested reports routes
+          children: [
+            {
+              index: true,
+              Component: Settings,
+            },
+            {
+              path: "categories",
+              //loader: loadCategories,
+              Component: Categories,
+            },
+            {
+              path: "sources",
+              loader: loadSources,
+              Component: Sources,
+            },
+            {
+              path: "tags",
+              loader: loadTags,
+              Component: TagList,
+            },
+            {
+              path: "import",
+              Component: Import,
+            },
+            {
+              path: "export",
+              Component: Export,
+            },
+          ],
+        },
+        {
+          path: "reports",
+          id: "reports-root",
+          HydrateFallback: HydrateSpinner,
+          //loader: loadCatsAndSources,
+          Component: ReportRoot, // wraps the nested reports routes
+          children: [
+            {
+              index: true,
+              Component: Reports,
+            },
+            {
+              path: "categorybreakdown",
+              loader: loadCategories,
+              Component: CategoryBreakdown,
+            },
+            {
+              path: "sourcebreakdown",
+              loader: loadSources,
+              Component: SourceBreakdown,
+            },
+            {
+              path: "expensetagreport",
+              loader: loadCategoriesAndTags,
+              Component: ExpenseTagReport,
+            },
+            {
+              path: "incometagreport",
+              loader: loadSourcesAndTags,
+              Component: IncomeTagReport,
+            },
+            {
+              path: "monthly",
+              loader: loadCatsAndSources,
+              Component: MonthlyReport,
+            },
+          ],
+        },
+        {
+          path: "about",
+          Component: About,
+        },
+        {
+          path: "install",
+          Component: Install,
+        },
+        {
+          path: "*",
+          element: <div>Not Found</div>,
+        },
+      ],
+    },
+  ],
   {
-    Component: RootLayout, // RootLayout wraps the entire app
-    ErrorBoundary: RootErrorBoundary,
-    path: "/",
-    children: [
-      {
-        index: true,
-        HydrateFallback: HydrateSpinner,
-        loader: loadCatsAndSources,
-        Component: Home, // Default route that shows current yearly and monthly summary
-      },
-      {
-        path: "expenses",
-        loader: loadCategoriesAndTags,
-        id: "expenses-root",
-        HydrateFallback: HydrateSpinner,
-        Component: ExpensesPage, // wraps the nested expenses routes
-        children: [
-          {
-            index: true,
-            //action: expenseDeleteAction,
-            Component: Expenses,
-          },
-          {
-            path: ":expenseId",
-            loader: loadexpenseDetail,
-            //action: expenseEditActions,
-            Component: EditExpense,
-          },
-          {
-            path: "add",
-            //action: newExpenseAction,
-            Component: AddExpense,
-          },
-        ],
-      },
-      {
-        path: "incomes",
-        loader: loadSourcesAndTags, // need to load sources for the income form
-        id: "incomes-root",
-        HydrateFallback: HydrateSpinner,
-        Component: IncomesPage, // wraps the nested incomes routes
-        children: [
-          {
-            index: true,
-            //action: incomeDeleteAction,
-            Component: Incomes,
-          },
-          {
-            path: "add",
-            //action: newIncomeAction,
-            Component: AddIncome,
-          },
-          {
-            path: ":incomeId",
-            loader: loadIncomeDetail,
-            //action: incomeEditActions,
-            Component: EditIncome,
-          },
-        ],
-      },
-      {
-        path: "investments",
-        id: "investments-root",
-        HydrateFallback: HydrateSpinner,
-        Component: InvestmentsPage, 
-        children: [
-          {
-            index: true,
-            Component: Investments,
-          },
-          {
-            path: "add",
-            Component: AddInvestment,
-          },
-          {
-            path: ":investmentId",
-            loader: loadInvestmentDetail,
-            Component: EditInvestment,
-          },
-        ],
-      },
-      {
-        path: "settings",
-        id: "settings-root",
-        HydrateFallback: HydrateSpinner,
-        loader: loadCatsAndSources,
-        Component: SettingsRoot, // wraps the nested reports routes
-        children: [
-          {
-            index: true,
-            Component: Settings,
-          },
-          {
-            path: "categories",
-            //loader: loadCategories,
-            Component: Categories,
-          },
-          {
-            path: "sources",
-            loader: loadSources,
-            Component: Sources,
-          },
-          {
-            path: "tags",
-            loader: loadTags,
-            Component: TagList,
-          },
-          {
-            path: "import",
-            Component: Import,
-          },
-          {
-            path: "export",
-            Component: Export,
-          },
-        ],
-      },
-      {
-        path: "reports",
-        id: "reports-root",
-        HydrateFallback: HydrateSpinner,
-        //loader: loadCatsAndSources,
-        Component: ReportRoot, // wraps the nested reports routes
-        children: [
-          {
-            index: true,
-            Component: Reports,
-          },
-          {
-            path: "categorybreakdown",
-            loader: loadCategories,
-            Component: CategoryBreakdown,
-          },
-          {
-            path: "sourcebreakdown",
-            loader: loadSources,
-            Component: SourceBreakdown,
-          },
-          {
-            path: "expensetagreport",
-            loader: loadCategoriesAndTags,
-            Component: ExpenseTagReport,
-          },
-          {
-            path: "incometagreport",
-            loader: loadSourcesAndTags,
-            Component: IncomeTagReport,
-          },
-          {
-            path: 'monthly',
-            loader: loadCatsAndSources,
-            Component: MonthlyReport,
-          } 
-        ],
-      },
-          {
-            path: "about",
-            Component: About,
-          },
-      {
-        path: "*",
-        element: <div>Not Found</div>,
-      },
-    ],
+    basename: "/jaime/",
   },
-], {
-  basename: "/jaime/",
-});
+);
 
 export default AppRoutes;
