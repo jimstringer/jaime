@@ -7,10 +7,10 @@ import tailwindcss from "@tailwindcss/vite";
 
 // https://vite.dev/config/
 export default defineConfig({
+  base: "/jaime/", //needed for github pages
   plugins: [
     react(),
     tailwindcss(),
-
     VitePWA({
       registerType: "prompt",
       includeAssets: ["favicon.ico", "apple-touch-icon-180x180.png"],
@@ -46,7 +46,6 @@ export default defineConfig({
       },
     }),
   ],
-  base: "/jaime/", //needed for github pages
   server: {
     port: 3001,
     host: "0.0.0.0",
