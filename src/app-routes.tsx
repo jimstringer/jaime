@@ -209,6 +209,8 @@ const AppRoutes = createBrowserRouter([
       },
     ],
   },
-]);
+], {
+  basename: "/jaime/",
+});
 
 export default AppRoutes;
