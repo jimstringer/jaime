@@ -29,7 +29,6 @@ import { SettingsRoot } from "./pages/settings/settings-root";
 import { Categories } from "./pages/settings/categories";
 import { TagList } from "./pages/settings/tag-list";
 import { Sources } from "./pages/settings/sources";
-import ImportRxDB from "./pages/settings/rxdb-import";
 import { Import } from "./pages/settings/Import";
 import { Export } from "./pages/settings/Export";
 import { CategoryBreakdown } from "./pages/reports/category-breakdown";
@@ -159,10 +158,6 @@ const AppRoutes = createBrowserRouter([
           {
             path: "export",
             Component: Export,
-          },
-          {
-            path: "rxdb-import",
-            Component: ImportRxDB,
           },
         ],
       },
