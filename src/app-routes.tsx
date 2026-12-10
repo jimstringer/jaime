@@ -42,11 +42,13 @@ import { AddInvestment } from "./pages/investments/add-investment";
 import { EditInvestment } from "./pages/investments/edit-investments";
 import { MonthlyReport } from "./pages/reports/monthly-report";
 import { Install } from "./pages/install";
+import { recurringMiddleware } from "./loaders_actions/recurringmiddleware";
 
 const AppRoutes = createBrowserRouter(
   [
     {
       Component: RootLayout, // RootLayout wraps the entire app
+      middleware: [recurringMiddleware], // Apply recurringMiddleware to all routes
       ErrorBoundary: RootErrorBoundary,
       path: "/",
       children: [

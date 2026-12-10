@@ -7,6 +7,11 @@ import { addIncome } from "../../lib/dexie/db";
 const initDate = new Date().toISOString().split("T")[0];
 
 export const AddIncome = () => {
+
+  const { sources, tagsuggestions } = useRouteLoaderData("incomes-root") as {
+    sources: ISource[];
+    tagsuggestions: string[];
+  };
   const [error, setError] = useState<string>("");
   const [tags, setTags] = useState<string[]>([]);
   const [IncomeDate, setIncomeDate] = useState<string>(initDate);
@@ -16,11 +21,6 @@ export const AddIncome = () => {
   const [IncomeSource, setIncomeSource] = useState<string>("Pick a source");
   const [sourceError, setSourceError] = useState<boolean>(false);
   const [IncomeComment, setIncomeComment] = useState<string>("");
-
-  const { sources, tagsuggestions } = useRouteLoaderData("incomes-root") as {
-    sources: ISource[];
-    tagsuggestions: string[];
-  };
 
   let navigate = useNavigate();
 

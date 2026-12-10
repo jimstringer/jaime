@@ -55,7 +55,7 @@ export const loadInvestmentDetail = async ({ params }: LoaderFunctionArgs) => {
   }
   const investment = await getInvestment(investmentId);
   return { investment };
-}
+};
 
 export const loadCategories = async () => {
   const categories = await getAllCategories();
@@ -70,14 +70,15 @@ export const loadSources = async () => {
 export const loadTags = async () => {
   const tags = await getAllTags();
   return { tags };
-}
+};
 
 export const loadCatsAndSources = async () => {
-  const [categories, sources] = await Promise.all([
-    getAllCategories(), 
+  const [categories, sources, today] = await Promise.all([
+    getAllCategories(),
     getAllSources(),
+    new Date(),
   ]);
-  return { categories, sources };
+  return { categories, sources, today };
 };
 
 export const loadSourcesAndTags = async () => {
@@ -88,10 +89,12 @@ export const loadSourcesAndTags = async () => {
   return { sources, tagsuggestions };
 };
 
+// This loader is used for the expenses root route, which needs both categories and tags and today's date
 export const loadCategoriesAndTags = async () => {
-  const [categories, tagsuggestions] = await Promise.all([
+  const [categories, tagsuggestions, today] = await Promise.all([
     getAllCategories(),
     getTagSuggestions(),
+    new Date(),
   ]);
-  return { categories, tagsuggestions };
+  return { categories, tagsuggestions, today };
 };

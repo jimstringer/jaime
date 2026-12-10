@@ -1,14 +1,33 @@
 //All types for the app defined here
 
-
 // Database tables
+
+// How do I query for recurring transactions? 
+// I need to know the next occurrence date and the frequency.
+// If the next occurrence date is today or earlier, 
+// then I need to add it to the db and update the next occurrence date based on the frequency. 
+export interface IRecurringTransaction {
+  id: string;
+  type: "income" | "expense" | "investment";
+  amount: number; // in cents to avoid floating point issues
+  date: string; // ISO date string (e.g., "2024-01-01")
+  category_id?: string; // only for expenses
+  source_id?: string; // only for incomes
+  comment: string;
+  tags: string[];
+  frequency: "daily" | "weekly" | "monthly" | "yearly";
+  next_occurrence: string; // ISO date string (e.g., "2024-01-01")
+  updated_at: number; //timestamp
+  created_at: number; //timestamp
+}
+
 export interface ICategory {
   id: string;
   name: string;
   parent_id: string | null; // For hierarchical categories (optional) null for parent categories
   color: string;
   sort_order: number;
-  is_active: boolean; 
+  is_active: boolean;
   updated_at: number;
   created_at: number;
 }
@@ -63,11 +82,11 @@ export interface IInvestment {
   invested_date: string; // ISO date string (e.g., "2024-01-01")
   maturity_date: string; // ISO date string (e.g., "2024-01-01")
   rate_of_return: number; // percentage (e.g., 5.5 for 5.5%)
-  type: string;           // e.g., "stocks", "bonds", "real estate", "GICs", "mutual funds", "ETFs", "cryptocurrency"
+  type: string; // e.g., "stocks", "bonds", "real estate", "GICs", "mutual funds", "ETFs", "cryptocurrency"
   institution: string; // e.g., "TD Bank", "RBC", "Vanguard", "Coinbase"
   comment: string;
   taxible: boolean; // whether the investment is taxable or not
-  tags: string[];  // who's investment this is
+  tags: string[]; // who's investment this is
   updated_at: number; //timestamp
   created_at: number; //timestamp
 }
@@ -77,9 +96,9 @@ export interface IInvestmentIncome {
   id: string;
   amount: number; // in cents
   date: string; // YYYY-12-31 ISO date string end of year received
-  comment: string;  //RBC-TFSA-GIC-last 4 digits
+  comment: string; //RBC-TFSA-GIC-last 4 digits
   taxible: boolean;
-  tags: string[];  // use this instead of owner field
+  tags: string[]; // use this instead of owner field
 }
 
 // Form Types
@@ -98,7 +117,7 @@ export interface ICategoryFormData {
   parent_id: string | null; // For hierarchical categories (optional) null for parent categories
   color: string;
   sort_order: number;
-  is_active: boolean; 
+  is_active: boolean;
 }
 
 export interface IIncomeFormData {

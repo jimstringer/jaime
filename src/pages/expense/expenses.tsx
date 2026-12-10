@@ -6,18 +6,19 @@ import type { ICategory, IExpense } from "../../types/jsbudgettypes";
 import { useLiveQuery } from "dexie-react-hooks";
 import { db } from "../../lib/dexie/db";
 
-const initDate = new Date().toISOString().split("T")[0];
+//const initDate = new Date().toISOString().split("T")[0];
 
 export const Expenses = () => {
-  const initYear = parseInt(initDate.split("-")[0]);
-  const initmonth = parseInt(initDate.split("-")[1]);
+  const { categories, today } = useRouteLoaderData("expenses-root") as {
+    categories: ICategory[];
+    today: Date;
+  };
+  const initYear = parseInt(today.toISOString().split("-")[0]);
+  const initmonth = parseInt(today.toISOString().split("-")[1]);
 
   // Passed to YearMonthSelect
   const [selectedYear, setSelectedYear] = useState<number>(initYear);
   const [selectedMonth, setSelectedMonth] = useState<number>(initmonth);
-  const { categories } = useRouteLoaderData("expenses-root") as {
-    categories: ICategory[];
-  };
 
   // Define date range for the current month
   const startDate = new Date(selectedYear, selectedMonth - 1, 1)

@@ -7,7 +7,7 @@ import { useState } from "react";
 import { Link, useLoaderData, useNavigate } from "react-router";
 import type { MouseEvent } from "react";
 
-const today = new Date();
+//const today = new Date();
 
 type IdTotals = {
   id: string;
@@ -15,13 +15,14 @@ type IdTotals = {
 };
 
 export function Home() {
-  // Set the initial state to the current year
-  const [currentYear, setYear] = useState(today.getFullYear());
 
-  const { categories, sources } = useLoaderData() as {
+  const { categories, sources, today } = useLoaderData() as {
     categories: ICategory[];
     sources: ISource[];
+    today: Date;
   };
+  // Set the initial state to the current year
+  const [currentYear, setYear] = useState(today.getFullYear());
   let navigate = useNavigate();
 
   const startDate = new Date(currentYear, 0, 1).toISOString().split("T")[0]; // First day of year
@@ -44,8 +45,15 @@ export function Home() {
   let daysSince = -1;
   if (lastExportDate) {
     const lastExport = new Date(lastExportDate);
+    const timeDiff = today.getTime() - lastExport.getTime();
+    const days = Math.floor(timeDiff);
+    console.log("Days since last export:", days);
+    console.log("Todays date:", today.toISOString());
+    console.log("Last export date:", lastExportDate);
+    console.log("Timediff:", timeDiff);
+    console.log(today.getTime(), lastExport.getTime());
     daysSince = Math.floor((today.getTime() - lastExport.getTime()) / (1000 * 60 * 60 * 24));
-    console.log(lastExport);
+    console.log("Days since last export:", daysSince);
   }
 
   const handlePreviousYear = () => {
