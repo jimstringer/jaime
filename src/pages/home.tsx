@@ -45,15 +45,15 @@ export function Home() {
   let daysSince = -1;
   if (lastExportDate) {
     const lastExport = new Date(lastExportDate);
-    const timeDiff = today.getTime() - lastExport.getTime();
-    const days = Math.floor(timeDiff);
-    console.log("Days since last export:", days);
-    console.log("Todays date:", today.toISOString());
-    console.log("Last export date:", lastExportDate);
-    console.log("Timediff:", timeDiff);
-    console.log(today.getTime(), lastExport.getTime());
+    //const timeDiff = today.getTime() - lastExport.getTime();
+    //const days = Math.floor(timeDiff);
     daysSince = Math.floor((today.getTime() - lastExport.getTime()) / (1000 * 60 * 60 * 24));
-    console.log("Days since last export:", daysSince);
+    // console.log("Days since last export:", days);
+    // console.log("Todays date:", today.toISOString());
+    // console.log("Last export date:", lastExportDate);
+    // console.log("Timediff:", timeDiff);
+    // console.log(today.getTime(), lastExport.getTime());
+    // console.log("Days since last export:", daysSince);
   }
 
   const handlePreviousYear = () => {
@@ -64,7 +64,7 @@ export function Home() {
     setYear(currentYear + 1);
   };
 
-  console.log("Fetching expenses from", startDate, "to", endDate);
+  //console.log("Fetching expenses from", startDate, "to", endDate);
 
   const expenses = useLiveQuery(
     () =>
