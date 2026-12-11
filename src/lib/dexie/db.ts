@@ -1,6 +1,5 @@
 // db.ts
-import { Dexie, type Table } from "dexie";
-import { initDatabase } from "./populate";
+import { Dexie, type EntityTable } from "dexie";
 import type {
   IExpense,
   ICategory,
@@ -24,7 +23,7 @@ import logger, { LogType } from "dexie-logger";
  * - Primary keys are always "id" except meta table (uses "key")
  * - Indexes define queryable fields (IndexedDB has no query optimizer)
  * - Compound indexes for efficient common query patterns
- * - Multi-entry indexes (*prefix) for array fields like tagged_user_ids
+ * - Multi-entry indexes (*prefix) for array fields like tags
  *
  * Version Strategy:
  * - Start at version 1 with all tables
@@ -59,69 +58,376 @@ This approach helps avoid TypeScript errors related to uninitialized properties 
  The stores method is how you define the indexes and constraints for each table in Dexie. 
  The string passed to stores defines the primary key and any indexes for that table.
 */
-class JsBudgetDB extends Dexie {
-  categories!: Table<ICategory, string>;
-  expenses!: Table<IExpense, string>;
-  incomes!: Table<IIncome, string>;
-  sources!: Table<ISource, string>;
-  tagmetadata!: Table<ITagMetadata, string>;
-  investments!: Table<IInvestment, string>;
-  investmentincome!: Table<IInvestmentIncome, string>;
-  // Schema declaration:
-  constructor() {
-    super("JsBudgetDB");
+const db = new Dexie("JsBudgetDB") as Dexie & {
+  categories: EntityTable<ICategory, "id">;
+  expenses: EntityTable<IExpense, "id">;
+  incomes: EntityTable<IIncome, "id">;
+  sources: EntityTable<ISource, "id">;
+  tagmetadata: EntityTable<ITagMetadata, "tag">;
+  investments: EntityTable<IInvestment, "id">;
+  investmentincome: EntityTable<IInvestmentIncome, "id">;
+};
 
-    this.version(2).stores({
-      // category name must be unique
-      categories: "id, &name, parent_id, updated_at",
-      // tags is a multi-entry index for efficient querying of transactions by tags
-      expenses: "id, date, category_id, updated_at,[category_id+date], *tags",
-      incomes: "id, date, source_id, updated_at, [source_id+date], *tags",
-      sources: "id, &name, updated_at",
-      tagmetadata: "tag, count, lastUsed",
-      investments: "id, invested_date, maturity_date, *tags",
-      investmentincome: "id, date, *tags",
-    });
-
-    this.version(1).stores({
-      // category name must be unique
-      categories: "id, &name, parent_id, updated_at",
-      // tags is a multi-entry index for efficient querying of transactions by tags
-      expenses: "id, date, category_id, updated_at,[category_id+date], *tags",
-      incomes: "id, date, source_id, updated_at, [source_id+date], *tags",
-      sources: "id, &name, updated_at",
-      tagmetadata: "tag, count, lastUsed",
-    });
-  }
-}
-
-// ============================================================================
-// Singleton Instance & Auto-open
-// ============================================================================
-
-/**
- * Singleton database instance.
- * Automatically opens when imported.
- *
- * @example
- * import { db } from '@/lib/dexie/db';
- * await db.categories.add(newCategory);
- */
-export const db = new JsBudgetDB();
-
+db.version(1).stores({
+  // category name must be unique
+  categories: "id, &name, parent_id, updated_at",
+  // tags is a multi-entry index for efficient querying of transactions by tags
+  expenses: "id, date, category_id, updated_at,[category_id+date], *tags",
+  incomes: "id, date, source_id, updated_at, [source_id+date], *tags",
+  sources: "id, &name, updated_at",
+  tagmetadata: "tag, count, lastUsed",
+});
+db.version(2).stores({
+  // category name must be unique
+  categories: "id, &name, parent_id, updated_at",
+  // tags is a multi-entry index for efficient querying of transactions by tags
+  expenses: "id, date, category_id, updated_at,[category_id+date], *tags",
+  incomes: "id, date, source_id, updated_at, [source_id+date], *tags",
+  sources: "id, &name, updated_at",
+  tagmetadata: "tag, count, lastUsed",
+  investments: "id, invested_date, maturity_date, *tags",
+  investmentincome: "id, date, *tags",
+});
+// Initialize the database with default data. Only runs on first creation of the database.
+db.on("populate", function () {
+  db.categories.bulkAdd([
+    {
+      name: "Alcohol",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#EF4444", // Red
+    },
+    {
+      name: "Gas",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#3B82F6", // Blue
+    },
+    {
+      name: "Auto",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#10B981", // Green
+    },
+    {
+      name: "Fees",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#F59E0B", // Amber
+    },
+    {
+      name: "Beauty",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#8B5CF6", // Violet
+    },
+    {
+      name: "Bell",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#EF4444", // Red
+    },
+    {
+      name: "Family",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#10B981", // Green
+    },
+    {
+      name: "Fishing",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#3B82F6", // Blue
+    },
+    {
+      name: "Camping",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#F59E0B", // Amber
+    },
+    {
+      name: "City Water",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#3B82F6", // Blue
+    },
+    {
+      name: "Clothing",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#10B981", // Green
+    },
+    {
+      name: "Dine Out",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#EF4444", // Red
+    },
+    {
+      name: "Entertainment",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#8B5CF6", // Violet
+    },
+    {
+      name: "Exercise",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "",
+    },
+    {
+      name: "Grocery",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#F59E0B", // Amber
+    },
+    {
+      name: "Health",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#EF4444", // Red
+    },
+    {
+      name: "Holiday",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "#8B5CF6", // Violet
+    },
+    {
+      name: "House",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "",
+    },
+    {
+      name: "Hydro",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "",
+    },
+    {
+      name: "Lotto",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "",
+    },
+    {
+      name: "Misc",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "",
+    },
+    {
+      name: "Taxes",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "",
+    },
+    {
+      name: "Xmas",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: true,
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "",
+    },
+    {
+      name: "UNKNOWN",
+      id: nanoid(),
+      parent_id: null,
+      sort_order: 100,
+      is_active: false, // only used in import from rxdb version of app
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      color: "",
+    },
+  ]);
+  db.sources.bulkAdd([
+    {
+      name: "CPP",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "OAS",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "TIPS",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "WAGE",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "RIF",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "GIC",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "GST",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "CAI",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "TAX",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "OTHER",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+    {
+      name: "INVESTMENT",
+      id: nanoid(),
+      updated_at: Date.now(),
+      created_at: Date.now(),
+      sort_order: 100,
+      is_active: true,
+    },
+  ]);
+});
 // Auto-open database on module import
 // Handles version migrations transparently
 db.open()
   .then(() => {
     console.log("IndexedDB database opened successfully.");
-    initDatabase()
-      .then(() => {
-        console.log("Database initialization complete.");
-      })
-      .catch((err) => {
-        console.error("Failed to initialize database:", err);
-        throw err; // Rethrow to prevent app from running with an unusable database
-      });
   })
   .catch((err) => {
     console.error("Failed to open IndexedDB database:", err);
@@ -144,6 +450,8 @@ db.use(
   }),
 );
 
+export { db };
+
 // Expense CRUD operations
 export async function addExpense(
   expense: Omit<IExpense, "id" | "created_at" | "updated_at">,
@@ -162,11 +470,11 @@ export async function addExpense(
     updated_at: now,
   };
 
-    await db.expenses.add(newExpense);
+  await db.expenses.add(newExpense);
 
   // Update tag metadata
   for (const tag of expense.tags) {
-      await updateTagMetadata(tag);
+    await updateTagMetadata(tag);
   }
 
   return id;
@@ -177,22 +485,22 @@ export async function updateExpense(
   updates: Partial<Omit<IExpense, "id" | "created_at">>,
 ): Promise<void> {
   const now = new Date().getTime();
-    await db.expenses.update(id, { ...updates, updated_at: now });
+  await db.expenses.update(id, { ...updates, updated_at: now });
 
   // Update tag metadata for new tags
   if (updates.tags) {
     for (const tag of updates.tags) {
-        await updateTagMetadata(tag);
+      await updateTagMetadata(tag);
     }
   }
 }
 
 export async function deleteExpense(id: string): Promise<void> {
-    await db.expenses.delete(id);
+  await db.expenses.delete(id);
 }
 
 export async function getExpense(id: string): Promise<IExpense | undefined> {
-    return await db.expenses.get(id);
+  return await db.expenses.get(id);
 }
 
 // Returns all expenses ordered by date and time (descending)
@@ -200,17 +508,17 @@ export async function getAllExpenses(
   startDate?: string,
   endDate?: string,
 ): Promise<IExpense[]> {
-    // Dexie compound sort (date+time):
-    return await db.expenses
-      .where("date")
-      .between(startDate, endDate, true, true)
-      .toArray();
+  // Dexie compound sort (date+time):
+  return await db.expenses
+    .where("date")
+    .between(startDate, endDate, true, true)
+    .toArray();
 }
 
 export async function getExpensesByCategory(
   categoryId: string,
 ): Promise<IExpense[]> {
-    return await db.expenses.where("category_id").equals(categoryId).toArray();
+  return await db.expenses.where("category_id").equals(categoryId).toArray();
 }
 
 // Category CRUD operations
@@ -220,12 +528,12 @@ export async function addCategory(
   const id = nanoid();
   const now = new Date().getTime();
 
-    await db.categories.add({
-      ...category,
-      id,
-      updated_at: now,
-      created_at: now,
-    });
+  await db.categories.add({
+    ...category,
+    id,
+    updated_at: now,
+    created_at: now,
+  });
 
   return id;
 }
@@ -236,7 +544,7 @@ export async function updateCategory(
 ): Promise<void> {
   const now = new Date().getTime();
 
-    await db.categories.update(id, { ...updates, updated_at: now });
+  await db.categories.update(id, { ...updates, updated_at: now });
 }
 
 export async function deleteCategory(
@@ -245,33 +553,33 @@ export async function deleteCategory(
 ): Promise<void> {
   let expenses: IExpense[];
   //Do not allow deleting if category has expenses and move not given
-    expenses = await db.expenses.where("category").equals(id).toArray();
+  expenses = await db.expenses.where("category").equals(id).toArray();
   if (expenses) {
     if (moveToCategory) {
       // Move all expenses to the target category
       for (const expense of expenses) {
-          await db.expenses.update(expense.id, { category_id: moveToCategory });
+        await db.expenses.update(expense.id, { category_id: moveToCategory });
       }
     } else {
       throw new Error("Cannot delete category with expenses without moving");
     }
   }
 
-    await db.categories.delete(id);
+  await db.categories.delete(id);
 }
 
 export async function getCategory(id: string): Promise<ICategory | undefined> {
-    return await db.categories.get(id);
+  return await db.categories.get(id);
 }
 
 export async function getAllCategories(): Promise<ICategory[]> {
-    return await db.categories.orderBy("name").toArray();
+  return await db.categories.orderBy("name").toArray();
 }
 
 export async function getCategoryByName(
   name: string,
 ): Promise<ICategory | undefined> {
-    return await db.categories.where("name").equals(name).first();
+  return await db.categories.where("name").equals(name).first();
 }
 
 // Tag operations
@@ -279,50 +587,50 @@ async function updateTagMetadata(tagin: string): Promise<void> {
   //Store all tags as uppercase
   const tag = tagin.toUpperCase();
 
-    const existing = await db.tagmetadata.get(tag);
-    const now = new Date().toISOString();
+  const existing = await db.tagmetadata.get(tag);
+  const now = new Date().toISOString();
 
-    if (existing) {
-      await db.tagmetadata.update(tag, {
-        count: existing.count + 1,
-        lastUsed: now,
-      });
-    } else {
-      await db.tagmetadata.add({
-        tag,
-        count: 1,
-        lastUsed: now,
-      });
-    }
+  if (existing) {
+    await db.tagmetadata.update(tag, {
+      count: existing.count + 1,
+      lastUsed: now,
+    });
+  } else {
+    await db.tagmetadata.add({
+      tag,
+      count: 1,
+      lastUsed: now,
+    });
+  }
 }
 
 export async function getAllTags(): Promise<ITagMetadata[]> {
-    return await db.tagmetadata.orderBy("count").reverse().toArray();
+  return await db.tagmetadata.orderBy("count").reverse().toArray();
 }
 
 export async function getTagSuggestions(
   limit: number = 100,
 ): Promise<string[]> {
-    const tags = await db.tagmetadata
-      .orderBy("count")
-      .reverse()
-      .limit(limit)
-      .toArray();
-    return tags.map((t) => t.tag);
+  const tags = await db.tagmetadata
+    .orderBy("count")
+    .reverse()
+    .limit(limit)
+    .toArray();
+  return tags.map((t) => t.tag);
 }
 
 // Get expenses count per category
 export async function getCategoryExpenseCounts(): Promise<
   Record<string, number>
 > {
-    const expenses = await db.expenses.toArray();
-    const counts: Record<string, number> = {};
+  const expenses = await db.expenses.toArray();
+  const counts: Record<string, number> = {};
 
-    for (const expense of expenses) {
-      counts[expense.category_id] = (counts[expense.category_id] || 0) + 1;
-    }
+  for (const expense of expenses) {
+    counts[expense.category_id] = (counts[expense.category_id] || 0) + 1;
+  }
 
-    return counts;
+  return counts;
 }
 
 // Get unique comments from past expenses
@@ -330,36 +638,36 @@ export async function getcommentSuggestions(
   searchQuery?: string,
   limit: number = 10,
 ): Promise<string[]> {
-    const expenses = await db.expenses.orderBy("[date]").reverse().toArray();
+  const expenses = await db.expenses.orderBy("[date]").reverse().toArray();
 
-    // Filter expenses with non-empty comments
-    const comments = expenses
-      .filter((e) => e.comment && e.comment.trim() !== "")
-      .map((e) => e.comment!.trim());
+  // Filter expenses with non-empty comments
+  const comments = expenses
+    .filter((e) => e.comment && e.comment.trim() !== "")
+    .map((e) => e.comment!.trim());
 
-    // Get unique comments
-    const uniquecomments = Array.from(new Set(comments));
+  // Get unique comments
+  const uniquecomments = Array.from(new Set(comments));
 
-    // Filter by search query if provided (case-insensitive, contains match)
-    const filtered = searchQuery
-      ? uniquecomments.filter((desc) =>
-          desc.toLowerCase().includes(searchQuery.toLowerCase()),
-        )
-      : uniquecomments;
+  // Filter by search query if provided (case-insensitive, contains match)
+  const filtered = searchQuery
+    ? uniquecomments.filter((desc) =>
+        desc.toLowerCase().includes(searchQuery.toLowerCase()),
+      )
+    : uniquecomments;
 
-    // Return limited results
-    return filtered.slice(0, limit);
+  // Return limited results
+  return filtered.slice(0, limit);
 }
 
 export async function deleteTag(tag: string): Promise<void> {
   // Remove tag from all expenses
   const expenses = await db.expenses.where("tags").equals(tag).toArray();
-    for (const expense of expenses) {
-      const updatedTags = expense.tags.filter((t) => t !== tag);
-      await db.expenses.update(expense.id, { tags: updatedTags });
-    }
+  for (const expense of expenses) {
+    const updatedTags = expense.tags.filter((t) => t !== tag);
+    await db.expenses.update(expense.id, { tags: updatedTags });
+  }
 
-    await db.tagmetadata.delete(tag);
+  await db.tagmetadata.delete(tag);
 }
 
 export async function renameTag(oldTag: string, newTag: string): Promise<void> {
@@ -367,14 +675,14 @@ export async function renameTag(oldTag: string, newTag: string): Promise<void> {
 
   for (const expense of expenses) {
     const updatedTags = expense.tags.map((t) => (t === oldTag ? newTag : t));
-      await db.expenses.update(expense.id, { tags: updatedTags });
+    await db.expenses.update(expense.id, { tags: updatedTags });
   }
 
-    const metadata = await db.tagmetadata.get(oldTag);
-    if (metadata) {
-      await db.tagmetadata.delete(oldTag);
-      await db.tagmetadata.put({ ...metadata, tag: newTag });
-    }
+  const metadata = await db.tagmetadata.get(oldTag);
+  if (metadata) {
+    await db.tagmetadata.delete(oldTag);
+    await db.tagmetadata.put({ ...metadata, tag: newTag });
+  }
 }
 
 // Export all data
@@ -430,7 +738,7 @@ export async function importData(data: {
 }
 
 export async function deleteIncome(id: string): Promise<void> {
-    await db.incomes.delete(id);
+  await db.incomes.delete(id);
 }
 
 export async function updateIncome(
