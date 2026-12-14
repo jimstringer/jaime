@@ -2,17 +2,12 @@
 @plugin "@tailwindcss/forms";
 @plugin "daisyui" {
   themes:
-    winter,
-    dim --prefersdark,
-    caramellatte,
-    nord,
-    coffee,
-    forest;
+    nord
 }
 @plugin "daisyui/theme" {
   name: "jsdark";
   default: true;
-  prefersdark: false;
+  prefersdark: true;
   color-scheme: "dark";
   --color-base-100: oklch(30% 0.056 229.695);
   --color-base-200: oklch(39% 0.07 227.392);

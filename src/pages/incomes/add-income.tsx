@@ -61,7 +61,7 @@ export const AddIncome = () => {
       try {
         await addIncome(income);
         //after save go back to list
-        navigate("/Incomes");
+        navigate("/incomes");
       } catch (error: unknown) {
         setError(error instanceof Error ? error.message : "Unable to save income");
       }

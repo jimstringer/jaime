@@ -13,7 +13,6 @@ import {
   loadTags,
 } from "./loaders_actions/loaders";
 import HydrateSpinner from "./components/hydrate-spinner";
-import { Home } from "./pages/home";
 import { Expenses } from "./pages/expense/expenses";
 import { AddExpense } from "./pages/expense/add-expense";
 import { ExpensesPage } from "./pages/expense/expenses-page";
@@ -43,6 +42,9 @@ import { EditInvestment } from "./pages/investments/edit-investments";
 import { MonthlyReport } from "./pages/reports/monthly-report";
 import { Install } from "./pages/install";
 import { recurringMiddleware } from "./loaders_actions/recurringmiddleware";
+import { YearlyReport } from "./pages/reports/yearly-report";
+import { Themes } from "./pages/settings/themes";
+import { Home } from "./pages/home";
 
 const AppRoutes = createBrowserRouter(
   [
@@ -51,15 +53,15 @@ const AppRoutes = createBrowserRouter(
       middleware: [recurringMiddleware], // Apply recurringMiddleware to all routes
       ErrorBoundary: RootErrorBoundary,
       path: "/",
-      children: [
-        {
-          index: true,
-          HydrateFallback: HydrateSpinner,
-          loader: loadCatsAndSources,
-          Component: Home, // Default route that shows current yearly and monthly summary
-        },
-        {
-          path: "expenses",
+    children: [
+      {
+        index: true,
+        HydrateFallback: HydrateSpinner,
+        loader: loadCatsAndSources,
+        Component: Home, // Default route 
+      },
+    {
+      path: "expenses",
           loader: loadCategoriesAndTags,
           id: "expenses-root",
           HydrateFallback: HydrateSpinner,
@@ -156,6 +158,10 @@ const AppRoutes = createBrowserRouter(
               Component: TagList,
             },
             {
+              path: "themes",
+              Component: Themes,
+            },
+            {
               path: "import",
               Component: Import,
             },
@@ -200,6 +206,11 @@ const AppRoutes = createBrowserRouter(
               path: "monthly",
               loader: loadCatsAndSources,
               Component: MonthlyReport,
+            },
+            {
+              path: "yearly",
+              loader: loadCatsAndSources,
+              Component: YearlyReport, // Default route that shows current yearly and monthly summary
             },
           ],
         },

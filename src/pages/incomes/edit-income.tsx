@@ -72,7 +72,7 @@ export const EditIncome = () => {
       try {
         await updateIncome(income.id, partial);
         //after save go back to list
-        navigate("/Incomes");
+        navigate("/incomes");
       } catch (error: unknown) {
         setError(error instanceof Error ? error.message : "Unable to save income");
       }

@@ -11,7 +11,7 @@ COPY . .
 RUN npm run build
 
 FROM nginx:1.27-alpine
-COPY --from=builder /app/dist /usr/share/nginx/html
+COPY --from=builder /app/dist /usr/share/nginx/html/jaime
 COPY certs/192.168.1.7.pem /etc/nginx/certs/certificate.crt
 COPY certs/192.168.1.7-key.pem /etc/nginx/certs/private.key
 
@@ -22,8 +22,8 @@ RUN echo 'server { \
 	ssl_certificate_key /etc/nginx/certs/private.key; \
     root /usr/share/nginx/html; \
     index index.html; \
-    location / { \
-        try_files $uri $uri/ /index.html; \
+    location /jaime/ { \
+        try_files $uri $uri/ /jaime/index.html; \
     } \
 }' > /etc/nginx/conf.d/default.conf
 

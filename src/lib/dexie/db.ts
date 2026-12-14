@@ -88,8 +88,18 @@ db.version(2).stores({
   investments: "id, invested_date, maturity_date, *tags",
   investmentincome: "id, date, *tags",
 });
+
+// Clear the entire database before importing new data. This is useful for testing or resetting the database.
+export async function clearDatabase(): Promise<void> {
+  await db.transaction("rw", db.tables, async () => {
+    for (const table of db.tables) {
+      await table.clear();
+    }
+  });
+}
+
 // Initialize the database with default data. Only runs on first creation of the database.
-db.on("populate", function () {
+db.on("populate", async function () {
   db.categories.bulkAdd([
     {
       name: "Alcohol",

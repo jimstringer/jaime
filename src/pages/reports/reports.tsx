@@ -9,6 +9,16 @@ export function Reports() {
       <p>Yearly report is the home page!</p>
       <ul className="menu lg:menu-sm w-full p-2">
         <li className="p-2">
+          <NavLink to="/reports/monthly" className="btn">
+            Monthly Report
+          </NavLink>
+        </li>
+        <li className="p-2">
+          <NavLink to="/reports/yearly" className="btn">
+            Yearly Report
+          </NavLink>
+        </li>
+        <li className="p-2">
           <NavLink to="/reports/categorybreakdown" className="btn">
             Category Breakdown
           </NavLink>
@@ -26,11 +36,6 @@ export function Reports() {
         <li className="p-2">
           <NavLink to="/reports/incometagreport" className="btn">
             Income Tag Report
-          </NavLink>
-        </li>
-        <li className="p-2">
-          <NavLink to="/reports/monthly" className="btn">
-            Monthly Report
           </NavLink>
         </li>
       </ul>

@@ -10,11 +10,12 @@ export function Settings() {
     <div className='container mx-auto'>
       <h1 className='text-2xl font-bold'>Settings</h1>
       <ul className='menu lg:menu-sm w-full mt-4 p-2'>
-        <li><NavLink to="/settings/categories" className='btn btn-ghost'>Manage Categories</NavLink></li>
-        <li><NavLink to="/settings/sources" className='btn btn-ghost'>Mangage Sources</NavLink></li>
-        <li><NavLink to="/settings/tags" className='btn btn-ghost'>Manage Tags</NavLink></li>
-        <li><NavLink to="import" className='btn btn-ghost'>Import</NavLink></li>
-        <li><NavLink to="export" className='btn btn-ghost'>Export</NavLink></li>
+        <li className="p-2"><NavLink to="/settings/categories" className='btn'>Manage Categories</NavLink></li>
+        <li className="p-2"><NavLink to="/settings/sources" className='btn'>Mangage Sources</NavLink></li>
+        <li className="p-2"><NavLink to="/settings/tags" className='btn'>Manage Tags</NavLink></li>
+        <li className="p-2"><NavLink to="/settings/themes" className='btn'>Manage Themes</NavLink></li>
+        <li className="p-2"><NavLink to="/settings/export" className='btn'>Export</NavLink></li>
+        <li className="p-2"><NavLink to="/settings/import" className='btn'>Import</NavLink></li>
       </ul>
     </div>
   )

@@ -16,7 +16,7 @@ export const AddInvestmentIncome = () => {
   }
 
   function doCancelDelete(): void {
-    navigate('/investmentincome');
+    navigate('investmentincome');
   }
 
   return (
