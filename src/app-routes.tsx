@@ -11,6 +11,7 @@ import {
   loadSources,
   loadSourcesAndTags,
   loadTags,
+  rootLoader,
 } from "./loaders_actions/loaders";
 import HydrateSpinner from "./components/hydrate-spinner";
 import { Expenses } from "./pages/expense/expenses";
@@ -41,27 +42,33 @@ import { AddInvestment } from "./pages/investments/add-investment";
 import { EditInvestment } from "./pages/investments/edit-investments";
 import { MonthlyReport } from "./pages/reports/monthly-report";
 import { Install } from "./pages/install";
-import { recurringMiddleware } from "./loaders_actions/recurringmiddleware";
+//import { recurringMiddleware } from "./loaders_actions/recurringmiddleware";
 import { YearlyReport } from "./pages/reports/yearly-report";
 import { Themes } from "./pages/settings/themes";
-import { Home } from "./pages/home";
+//import { Home } from "./pages/home";
+import type { MiddlewareFunction } from "react-router";
+
+const timingMiddleware: MiddlewareFunction = async ({ },next) => {
+  const start = performance.now();
+  await next();
+  const duration = performance.now() - start;
+  console.log(`Navigation took ${duration}ms`);
+}
+
 
 const AppRoutes = createBrowserRouter(
   [
     {
       Component: RootLayout, // RootLayout wraps the entire app
-      middleware: [recurringMiddleware], // Apply recurringMiddleware to all routes
+      //middleware: [timingMiddleware, recurringMiddleware],
+      middleware: [timingMiddleware,],
+      loader: rootLoader,
       ErrorBoundary: RootErrorBoundary,
       path: "/",
-    children: [
-      {
-        index: true,
-        HydrateFallback: HydrateSpinner,
-        loader: loadCatsAndSources,
-        Component: Home, // Default route 
-      },
-    {
-      path: "expenses",
+      children: [
+        {
+          //index: true,
+          //path: "expenses",
           loader: loadCategoriesAndTags,
           id: "expenses-root",
           HydrateFallback: HydrateSpinner,
@@ -169,6 +176,10 @@ const AppRoutes = createBrowserRouter(
               path: "export",
               Component: Export,
             },
+            {
+              path: "install",
+              Component: Install,
+            },
           ],
         },
         {
@@ -217,10 +228,6 @@ const AppRoutes = createBrowserRouter(
         {
           path: "about",
           Component: About,
-        },
-        {
-          path: "install",
-          Component: Install,
         },
         {
           path: "*",

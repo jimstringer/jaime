@@ -6,7 +6,7 @@
 // I need to know the next occurrence date and the frequency.
 // If the next occurrence date is today or earlier, 
 // then I need to add it to the db and update the next occurrence date based on the frequency. 
-export interface IRecurringTransaction {
+export interface IRecurringTransaction  {
   id: string;
   type: "income" | "expense" | "investment";
   amount: number; // in cents to avoid floating point issues
@@ -133,3 +133,12 @@ export interface ISourceFormData {
   sort_order: number;
   is_active: boolean;
 }
+
+export type BackupSchedule = {
+  frequency: "daily" | "weekly" | "monthly";
+  lastBackupDate: string; // ISO date string (e.g., "2024-01-01")
+  nextBackupDate: string; // ISO date string (e.g., "2024-01-01")
+  lastBackupVersion: string; // version of the database at the time of the last backup
+  backupLocation: string; // e.g., "local", "cloud", "external"
+};
+

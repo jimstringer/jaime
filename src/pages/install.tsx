@@ -1,6 +1,7 @@
 export const Install = () => {
 
-  localStorage.setItem("installHelpShown", "true");
+  // set in loader before redirect to prevent infinite loop
+  //localStorage.setItem("installHelpShown", "true");
 
   return (
     <div className="container mx-auto">

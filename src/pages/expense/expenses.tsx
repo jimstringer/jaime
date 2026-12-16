@@ -47,7 +47,7 @@ export const Expenses = () => {
   //function handleAddClick(event: React.MouseEvent<HTMLButtonElement>): void {
   function handleAddClick(): void {
     //void event;
-    navigate("/expenses/add");
+    navigate("/add");
   }
 
   function handleDelete(expense: IExpense): void {
@@ -66,7 +66,7 @@ export const Expenses = () => {
   }
 
   function handleEdit(expense: IExpense): void {
-    navigate(`/expenses/${expense.id}`);
+    navigate(`/${expense.id}`);
   }
 
   // Define date range for the current month

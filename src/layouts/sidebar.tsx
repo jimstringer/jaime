@@ -16,7 +16,7 @@ export function Sidebar() {
       </div>
       <nav className="flex flex-col gap-1 p-4" role="navigation">
         <Link
-          to="/expenses"
+          to="/"
           className="px-3 py-2 rounded-lg  hover:bg-gray-800 hover:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
         >
           Expenses

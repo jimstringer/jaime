@@ -1,4 +1,4 @@
-import type { LoaderFunctionArgs } from "react-router";
+import { redirect, type LoaderFunctionArgs } from "react-router";
 import {
   getAllCategories,
   getAllExpenses,
@@ -9,6 +9,17 @@ import {
   getInvestment,
   getTagSuggestions,
 } from "../lib/dexie/db";
+
+export const rootLoader = async () => {
+  
+  const hasSeenInstallHelp = localStorage.getItem("installHelpShown") === "true";
+
+  if (!hasSeenInstallHelp) {
+    //store here to prevent infinite loop
+    localStorage.setItem("installHelpShown", "true");
+    throw redirect("/settings/install");
+  }
+}
 
 export const loadExpenses = async ({ params }: LoaderFunctionArgs) => {
   let year: number = Number(params.year);

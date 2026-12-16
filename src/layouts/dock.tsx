@@ -10,7 +10,7 @@ export function Dock() {
       <button
         className="dock-active"
         onClick={() => {
-          navigate('/expenses');
+          navigate('/');
         }}
       >
         <svg

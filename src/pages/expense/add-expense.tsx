@@ -64,7 +64,7 @@ export const AddExpense = () => {
       try {
         await addExpense(expense);
         //after save go back to list
-        navigate("/expenses");
+        navigate("/");
       } catch (error: unknown) {
         setError(error instanceof Error ? error.message : "Unable to save expense");
       }
@@ -105,7 +105,7 @@ export const AddExpense = () => {
   };
 
   function doCancelDelete(): void {
-    navigate("/expenses");
+    navigate("/");
   }
 
   return (

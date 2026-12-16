@@ -16,6 +16,7 @@ export function Settings() {
         <li className="p-2"><NavLink to="/settings/themes" className='btn'>Manage Themes</NavLink></li>
         <li className="p-2"><NavLink to="/settings/export" className='btn'>Export</NavLink></li>
         <li className="p-2"><NavLink to="/settings/import" className='btn'>Import</NavLink></li>
+        <li className="p-2"><NavLink to="/settings/install" className='btn'>Install Help</NavLink></li>
       </ul>
     </div>
   )
