@@ -3,10 +3,11 @@
 ## [Unreleased]
 
 ### Added
-- Add a filter for the project list.
+- Backup reminder is triggered on navigating to expenses.
+- Export Page you can select frequency of Backup reminders.
+- Export Page shows status of exports and reminders.
 
 ### Fixed
-- Prevent the settings form from submitting twice.
 
 ## [0.0.0] - 2026-12-01
 

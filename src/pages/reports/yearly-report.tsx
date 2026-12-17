@@ -4,7 +4,7 @@ import type { ICategory, ISource } from "../../types/jsbudgettypes";
 import { useLiveQuery } from "dexie-react-hooks";
 import { ArrowBigLeft, ArrowBigRight } from "lucide-react";
 import { useState } from "react";
-import { Link, useLoaderData, useNavigate } from "react-router";
+import { Link, useLoaderData } from "react-router";
 import type { MouseEvent } from "react";
 
 //const today = new Date();

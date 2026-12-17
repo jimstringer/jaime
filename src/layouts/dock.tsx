@@ -1,16 +1,19 @@
+import { useState } from "react";
 import { useNavigate } from "react-router";
 
+type TLocation = "/" | "/incomes" | "/settings" | "/reports";
 
 export function Dock() {
-
   const navigate = useNavigate();
+  const [location, setLocation] = useState<TLocation>("/");
 
   return (
     <div className="dock lg:hidden bg-neutral text-neutral-content">
       <button
-        className="dock-active"
+        className={location === "/" ? "dock-active" : ""}
         onClick={() => {
-          navigate('/');
+          setLocation("/");
+          navigate("/");
         }}
       >
         <svg
@@ -49,9 +52,11 @@ export function Dock() {
         <span className="dock-label">Expense</span>
       </button>
 
-      <button className=""
+      <button
+        className={location === "/incomes" ? "dock-active" : ""}
         onClick={() => {
-          navigate('/incomes');
+          setLocation("/incomes");
+          navigate("/incomes");
         }}
       >
         <svg
@@ -79,8 +84,10 @@ export function Dock() {
         <span className="dock-label">Income</span>
       </button>
       <button
+        className={location === "/reports" ? "dock-active" : ""}
         onClick={() => {
-          navigate('/reports');
+          setLocation("/reports");
+          navigate("/reports");
         }}
       >
         <svg
@@ -102,8 +109,10 @@ export function Dock() {
         <span className="dock-label">Reports</span>
       </button>
       <button
+        className={location === "/settings" ? "dock-active" : ""}
         onClick={() => {
-          navigate('/settings');
+          setLocation("/settings");
+          navigate("/settings");
         }}
       >
         <svg
