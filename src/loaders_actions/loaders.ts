@@ -12,6 +12,8 @@ import {
 
 export const rootLoader = async () => {
   
+  //console.log("In root loader"); // loader runs only on first load or reload
+  // on first run show install help
   const hasSeenInstallHelp = localStorage.getItem("installHelpShown") === "true";
 
   if (!hasSeenInstallHelp) {

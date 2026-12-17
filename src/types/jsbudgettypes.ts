@@ -2,11 +2,11 @@
 
 // Database tables
 
-// How do I query for recurring transactions? 
+// How do I query for recurring transactions?
 // I need to know the next occurrence date and the frequency.
-// If the next occurrence date is today or earlier, 
-// then I need to add it to the db and update the next occurrence date based on the frequency. 
-export interface IRecurringTransaction  {
+// If the next occurrence date is today or earlier,
+// then I need to add it to the db and update the next occurrence date based on the frequency.
+export interface IRecurringTransaction {
   id: string;
   type: "income" | "expense" | "investment";
   amount: number; // in cents to avoid floating point issues
@@ -135,10 +135,10 @@ export interface ISourceFormData {
 }
 
 export type BackupSchedule = {
-  frequency: "daily" | "weekly" | "monthly";
+  frequency: "hourly" | "daily" | "weekly" | "monthly"; //hourly for easier testing
   lastBackupDate: string; // ISO date string (e.g., "2024-01-01")
   nextBackupDate: string; // ISO date string (e.g., "2024-01-01")
   lastBackupVersion: string; // version of the database at the time of the last backup
-  backupLocation: string; // e.g., "local", "cloud", "external"
+  reminderWasShown: string; // ISO date string, 
+  // set to next day after shown so nag will happen again if backup not done
 };
-

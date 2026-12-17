@@ -45,7 +45,6 @@ import { Install } from "./pages/install";
 //import { recurringMiddleware } from "./loaders_actions/recurringmiddleware";
 import { YearlyReport } from "./pages/reports/yearly-report";
 import { Themes } from "./pages/settings/themes";
-//import { Home } from "./pages/home";
 import type { MiddlewareFunction } from "react-router";
 
 const timingMiddleware: MiddlewareFunction = async ({ },next) => {
@@ -61,7 +60,8 @@ const AppRoutes = createBrowserRouter(
     {
       Component: RootLayout, // RootLayout wraps the entire app
       //middleware: [timingMiddleware, recurringMiddleware],
-      middleware: [timingMiddleware,],
+      middleware: [timingMiddleware],
+      HydrateFallback: HydrateSpinner,
       loader: rootLoader,
       ErrorBoundary: RootErrorBoundary,
       path: "/",
