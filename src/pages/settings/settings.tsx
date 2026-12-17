@@ -1,7 +1,6 @@
 /* A menu for settings. This will be a place to view various settings. 
   Allow listings and editing categories, sources, and tags
 */
-
 import { NavLink } from "react-router";
 
 export function Settings() {
@@ -17,8 +16,8 @@ export function Settings() {
         <li className="p-2"><NavLink to="/settings/export" className='btn'>Export</NavLink></li>
         <li className="p-2"><NavLink to="/settings/import" className='btn'>Import</NavLink></li>
         <li className="p-2"><NavLink to="/settings/install" className='btn'>Install Help</NavLink></li>
+        <li className="p-2"><NavLink to="/settings/about" className='btn'>About</NavLink></li>
       </ul>
     </div>
   )
 };
-

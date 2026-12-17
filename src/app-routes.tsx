@@ -180,6 +180,10 @@ const AppRoutes = createBrowserRouter(
               path: "install",
               Component: Install,
             },
+            {
+              path: "about",
+              Component: About,
+            },
           ],
         },
         {

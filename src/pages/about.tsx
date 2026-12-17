@@ -1,6 +1,8 @@
 export const About = () => {
+  const url = window.location.origin;
   return (
     <div className="flex flex-col">
+      <p className="">You loaded app from: {url}</p>
       <p>
         App to record expenses and income. The easiest way to use this is to
         always ask for receipts and enter the expense when you get home. If you
